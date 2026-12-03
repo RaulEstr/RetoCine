@@ -7,7 +7,7 @@ Como administrador, puedes gestionar cada sala, añadir y eliminar películas y 
 
 # Enlace
 
-[aqui irá en enalace (será un enlace de Github Pages]
+https://raulestr.github.io/RetoCine.github.io/
 [aqui irá en enlace a la API cuando se nos sea propocionado]
 
 # Instrucciones
