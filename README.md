@@ -7,8 +7,8 @@ Como administrador, puedes gestionar cada sala, añadir y eliminar películas y 
 
 # Enlace
 
-[aqui irá en enalace (será un enlace de Github Pages]
-[aqui irá en enlace a la API cuando se nos sea propocionado]
+- https://raulestr.github.io/RetoCine/
+- [aqui irá en enlace a la API cuando se nos sea propocionado]
 
 # Instrucciones
 
@@ -16,15 +16,15 @@ Como administrador, puedes gestionar cada sala, añadir y eliminar películas y 
 
 # Estructura
 
-./index.html
-./paginas/cliente/..
-./paginas/admin/..
-./css/..
-./js/..
-./test/..
+- ./index.html
+- ./paginas/cliente/..
+- ./paginas/admin/..
+- ./css/..
+- ./js/..
+- ./test/..
 
 # Usuarios
 
-Admin -> admin:admin
-Cliente > Se podrá registrar
-Cliente VIP -> Un cliente se podrá convertir en VIP
+- Admin -> admin:admin
+- Cliente > Se podrá registrar
+- Cliente VIP -> Un cliente se podrá convertir en VIP
