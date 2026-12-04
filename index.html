@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cine</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
 </head>
 <body>
-    <div class="container-fluid">
+    <div class="container-fluid vh-100">
         <div class="">
-            <a class="text-decoration-none btn bg-primary text-white flex-fill text-center" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample"><i class="bi bi-person-circle"></i></a>
+            <a class="text-decoration-none btn flex-fill text-center" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample"><i class="bi bi-person-circle"></i></a>
             <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
                 <div class="offcanvas-header">
                     <h5 class="offcanvas-title" id="offcanvasExampleLabel">Login</h5>
@@ -19,7 +19,7 @@
                 <div class="offcanvas-body">
                     <form>
                         <input class="form-control" type="text" id="username" placeholder="Nombre de usuario...">
-                        <input class="form-control" type="password" id="password">
+                        <input class="form-control" type="password" id="password" placeholder="Contraseña...">
                         <button class="btn" type="button">INICAR SESION</button>
                         <button class="btn" type="button">REGISTRARSE</button>
                     </form>
@@ -29,9 +29,73 @@
         <div class="row">
             <div class="col-12">[AQUI VA UNA IMAGEN PROMOCIONAL PARA HACERSE VIP]</div>
         </div>
-        <div class="row overflow-auto">
-            <div class="col-3">
+        <div class="row">
+            <div class="col-12 d-md-none mb-3">
+                <button class="btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#filtrosOffcanvas" aria-controls="filtrosOffcanvas">
+                    <i class="bi bi-filter"></i>
+                </button>
+            </div>
+            <div class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="filtrosOffcanvas" aria-labelledby="filtrosOffcanvasLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="filtrosOffcanvasLabel">
+                        Filtros
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <form>
+                        <fieldset>
+                            <legend>Fecha</legend>
+                            <div class="d-flex">
+                                <button class="btn" type="button"><i class="bi bi-chevron-left"></i></button>
+                                <p class="flex-fill text-center">4 diciembre</p>
+                                <button class="btn" type="button"><i class="bi bi-chevron-right"></i></button>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Género</legend>
+                            <select class="form-control">
+                                <option>Todas</option>
+                                <option>...</option>
+                                <option>...</option>
+                                <option>...</option>
+                            </select>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Idiomas</legend>
+                            <input class="form-check-input" type="checkbox" id="ES-mobile" checked>
+                            <label class="form-check-label" for="ES-mobile">Español</label>
+                            <br>
+                            <input class="form-check-input" type="checkbox" id="ENG-mobile" checked>
+                            <label class="form-check-label" for="ENG-mobile">Inglés</label>
+                        </fieldset>
+                        <fieldset>
+                        <legend>Duración máxima</legend>
+                            <input class="form-range" type="range" min="90" max="230" step="1" value="230">
+                            <div class="d-flex">
+                                <p class="text-start">|</p>
+                                <p class="flex-fill"></p>
+                                <p class="text-end">|</p>
+                            </div>  
+                            <div class="d-flex">
+                                <p class="text-start">90</p>
+                                <p class="flex-fill"></p>
+                                <p class="text-end">230</p>
+                            </div>                       
+                        </fieldset>
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-3 d-none d-md-block">
                 <form>
+                    <fieldset>
+                        <legend>Fecha</legend>
+                        <div class="d-flex">
+                            <button class="btn" type="button"><i class="bi bi-chevron-left"></i></button>
+                            <p class="flex-fill text-center">4 diciembre</p>
+                            <button class="btn" type="button"><i class="bi bi-chevron-right"></i></button>
+                        </div>
+                    </fieldset>
                     <fieldset>
                         <legend>Género</legend>
                         <select class="form-control">
@@ -43,24 +107,27 @@
                     </fieldset>
                     <fieldset>
                         <legend>Idiomas</legend>
-                        <input class="form-check-input" type="checkbox" id="ES"><label class="form-check-label" for="ES">Español</label>  
+                        <input class="form-check-input" type="checkbox" id="ES" checked><label class="form-check-label" for="ES">Español</label>  
                         <br>
-                        <input class="form-check-input" type="checkbox" id="ENG"><label class="form-check-label" for="ENG">Ingles</label>    
+                        <input class="form-check-input" type="checkbox" id="ENG" checked><label class="form-check-label" for="ENG">Ingles</label>    
                     </fieldset>
                     <fieldset>
-                        <legend>Duración</legend>
-                        <input class="form-range" type="range">
-                        <table class="table">
-                            <tr>
-                                <td>0</td>
-                                <td class="text-end">230</td>
-                            </tr>
-                        </table>
-                        
+                        <legend>Duración máxima</legend>
+                        <input class="form-range" type="range" min="90" max="230" step="1" value="230">
+                        <div class="d-flex">
+                            <p class="text-start">|</p>
+                            <p class="flex-fill"></p>
+                            <p class="text-end">|</p>
+                        </div>  
+                        <div class="d-flex">
+                            <p class="text-start">90</p>
+                            <p class="flex-fill"></p>
+                            <p class="text-end">230</p>
+                        </div>                       
                     </fieldset>
                 </form>
             </div>
-            <div class="col-9">
+            <div class="col-md-9 col-12">
                 <div>
                     <div>
                         <div class="row">
@@ -116,7 +183,7 @@
                                     <button class="btn">00:00</button>
                                 </div>
                                 <div>
-                                    <button class="btn" type="button" data-bs-toggle="collapse" data-bs-target=".multi-collapse" aria-expanded="false">Mas</button>
+                                    <button class="btn text-white" type="button" data-bs-toggle="collapse" data-bs-target=".multi-collapse" aria-expanded="false">Mas</button>
                                 </div>
                             </div>
                         </div>
