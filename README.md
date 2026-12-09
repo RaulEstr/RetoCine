@@ -5,10 +5,11 @@ La web consiste en una página principal desde la cual poder iniciar sesión y v
 Como cliente, puedes comprar entradas de de las películas y ver tu historias de compras.
 Como administrador, puedes gestionar cada sala, añadir y eliminar películas y gestionar usuarios (revisar su historial de compras, cancelar compras, mandar ofertas, etc).
 
-# Enlace
+# Enlaces
 
 - https://raulestr.github.io/RetoCine/
 - [aqui irá en enlace a la API cuando se nos sea propocionado]
+- Las imagenes de las peliculas se van a sacar de https://www.omdbapi.com/
 
 # Instrucciones
 
