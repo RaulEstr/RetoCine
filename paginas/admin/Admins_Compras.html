@@ -3,50 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <title>Consultar Compras y Entradas</title>
 </head>
 <body>
-    <div>
-        <h2>Consultar compras y entradas por pelicula</h2>
+    <div class="container-fluid ">
+        <h2 class="text-center">Consultar compras y entradas por pelicula</h2>
         <div>
             <h3>Compras</h3>
-            <table id="compras">
+            <table id="compras" class="table table-bordered p-3">
                 <tr>
                     <th>ID Compra</th>
                     <th>ID Usuario</th>
+                    <th>ID Entradas</th>
                     <th>Fecha Compra</th>
                     <th>Precio Total</th>
                 </tr>
-                <tr>
-                    <td> </td>
-                    <td> </td>
-                    <td> </td>
-                    <td> </td>
-                </tr>
+                <tbody>
+                    <tr>
+                        <td>A </td>
+                        <td>B </td>
+                        <td><button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#entradasComp" aria-expanded="false" aria-controls="entradasComp"> Detalles</button></td>
+                        <td>D </td>
+                        <td>E </td>
+                    </tr>
+                </tbody>   
             </table>
         </div>
-        <!--Entradas de la compra que el administrador haya seleccionado-->
-        <div>
+
+        <div class="collapse" id="entradasComp">
             <h3>Entradas</h3>
-            <table id="entradas">
+            <table id="entradas" class="table table-bordered">
                 <tr>
                     <th>ID Entrada</th>
                     <th>ID Asiento</th>
-                    <th>Fecha Sesion</th>
+                    <th>ID Sesion</th>
                     <th>Precio</th>
                     <th>Fecha Compra</th>
-                    <th>Tipo</th>
+                </tr>
+                <tbody>
+                <tr>
+                    <td>Ejemplo1</td>
+                    <td>Ejemplo1</td>
+                    <td>Ejemplo1</td>
+                    <td>Ejemplo1</td>
+                    <td>Ejemplo1</td>
                 </tr>
                 <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <td>Ejemplo2</td>
+                    <td>Ejemplo2</td>
+                    <td>Ejemplo2</td>
+                    <td>Ejemplo2</td>
+                    <td>Ejemplo2</td>
                 </tr>
+                </tbody>
             </table>
         </div>
     </div>
+    <!-- Script añadido para que el collapse de bootStrap funcione correctamente -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js" integrity="sha512-e+7khtwPXnlvjbSjbxVllU8uzgqxAQhYZ1II5AyKC8G/IGlMsYo+YaUUea4Dnfv6adjq7+dOMPXFKOPTPfHJAQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </body>
 </html>
