@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://127.0.0.1:8000/api";
+const API_BASE_URL = "http://127.0.0.1:8001/api";
 
 async function peticionGet(ruta) {
     const url = `${API_BASE_URL}/${ruta}`;
@@ -81,3 +81,22 @@ export async function obtenerEntradaPorId(id) {
 export async function obtenerRaizApi() {
   return peticionGet("");
 }
+
+// --- Usuarios con compras y entradas ---
+export async function obtenerUsuariosConCompras() {
+  return peticionGet("usuarios-compras/");
+}
+
+export async function obtenerUsuarioConComprasPorId(id) {
+  return peticionGet(`usuarios-compras/${id}/`);
+}
+
+// --- Películas con sesiones ---
+export async function obtenerPeliculasConSesiones() {
+  return peticionGet("peliculas-sesiones/");
+}
+
+export async function obtenerPeliculaConSesionesPorId(id) {
+  return peticionGet(`peliculas-sesiones/${id}/`);
+}
+

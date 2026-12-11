@@ -48,41 +48,36 @@
                         <fieldset>
                             <legend>Fecha</legend>
                             <div class="d-flex">
-                                <button class="btn" type="button"><i class="bi bi-chevron-left"></i></button>
-                                <p class="flex-fill text-center">4 diciembre</p>
-                                <button class="btn" type="button"><i class="bi bi-chevron-right"></i></button>
+                                <button class="btn btn-primary" type="button" id="filtro-anterior-mobile" disabled>
+                                    <i class="bi bi-chevron-left"></i>
+                                </button>
+                                <p class="flex-fill text-center" id="filtro-fecha-mobile"></p>
+                                <button class="btn btn-primary" type="button" id="filtro-siguiente-mobile"><i class="bi bi-chevron-right"></i></button>
                             </div>
                         </fieldset>
                         <fieldset>
                             <legend>Género</legend>
-                            <select class="form-control">
-                                <option>Todas</option>
-                                <option>...</option>
-                                <option>...</option>
-                                <option>...</option>
+                            <select class="form-select" id="filtro-generos-mobile">
                             </select>
                         </fieldset>
                         <fieldset>
                             <legend>Idiomas</legend>
-                            <input class="form-check-input" type="checkbox" id="ES-mobile" checked>
-                            <label class="form-check-label" for="ES-mobile">Español</label>
-                            <br>
-                            <input class="form-check-input" type="checkbox" id="ENG-mobile" checked>
-                            <label class="form-check-label" for="ENG-mobile">Inglés</label>
+                            <div id="filtro-idiomas-mobile">
+                            </div>
                         </fieldset>
                         <fieldset>
-                        <legend>Duración máxima</legend>
-                            <input class="form-range" type="range" min="90" max="230" step="1" value="230">
+                            <legend>Duración máxima</legend>
+                            <input class="form-range" type="range" min="90" max="230" step="1" value="230" id="filtro-duracion-mobile">
                             <div class="d-flex">
                                 <p class="text-start">|</p>
                                 <p class="flex-fill"></p>
                                 <p class="text-end">|</p>
-                            </div>  
+                            </div>
                             <div class="d-flex">
-                                <p class="text-start">90</p>
-                                <p class="flex-fill"></p>
-                                <p class="text-end">230</p>
-                            </div>                       
+                                <p class="text-start"><span id="filtro-duracion-min-mobile"></span>min</p>
+                                <p class="flex-fill text-center"> <span id="filtro-duracion-sel-mobile"></span>min</p>
+                                <p class="text-end"><span id="filtro-duracion-max-mobile"></span>min</p>
+                            </div>
                         </fieldset>
                     </form>
                 </div>
@@ -93,25 +88,18 @@
                         <legend>Fecha</legend>
                         <div class="d-flex">
                             <button class="btn btn-primary" type="button" id="filtro-anterior" disabled><i class="bi bi-chevron-left"></i></button>
-                            <p class="flex-fill text-center" id="filtro-fecha">4 diciembre</p>
+                            <p class="flex-fill text-center" id="filtro-fecha"></p>
                             <button class="btn btn-primary" type="button" id="filtro-siguiente"><i class="bi bi-chevron-right"></i></button>
                         </div>
                     </fieldset>
                     <fieldset>
                         <legend>Género</legend>
                         <select class="form-select" id="filtro-generos">
-                            <option>Todas</option>
-                            <option>...</option>
-                            <option>...</option>
-                            <option>...</option>
                         </select>
                     </fieldset>
                     <fieldset>
                         <legend>Idiomas</legend>
-                        <div id="filtro-idiomas">
-                           <input class="form-check-input" type="checkbox" id="ES" checked><label class="form-check-label" for="ES">Español</label>  
-                           <br>
-                           <input class="form-check-input" type="checkbox" id="ENG" checked><label class="form-check-label" for="ENG">Ingles</label>    
+                        <div id="filtro-idiomas"> 
                         </div>
                     </fieldset>
                     <fieldset>
@@ -123,9 +111,9 @@
                             <p class="text-end">|</p>
                         </div>  
                         <div class="d-flex">
-                            <p class="text-start"><span id="filtro-duracion-min">90</span>min</p>
-                            <p class="flex-fill text-center"><span id="filtro-duracion-sel">230</span>min</p>
-                            <p class="text-end" ><span id="filtro-duracion-max">230</span>min</p>
+                            <p class="text-start"><span id="filtro-duracion-min"></span>min</p>
+                            <p class="flex-fill text-center"><span id="filtro-duracion-sel"></span>min</p>
+                            <p class="text-end" ><span id="filtro-duracion-max"></span>min</p>
                         </div>                       
                     </fieldset>
                 </form>

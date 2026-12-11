@@ -1,10 +1,9 @@
 // Importo las funciones que voy a utilizar 
-import { obtenerPeliculas, obtenerSesiones, obtenerSesionPorId } from "./peticiones.js";
+import { obtenerPeliculas, obtenerSesiones, obtenerSesionPorId, obtenerPeliculasConSesiones } from "./peticiones.js";
 
 // TODO: la imagen, que todavia esta con el placeholder
-// TODO: cambiar tambien los filtros del offcanvas 
-// TODO: añadir un mensaje si no carga la API y para cuando no haya peliculas con los filtro aplicados
-// TODO: (mirar si no es muy coñazo) que los datos de los filtros sean por la fecha y no de todas las peliculas
+// TODO: hacer que los filtros sean dependientes del dia
+// TODO: añadir el evento al boton que redirija a la pagina de reserva
 
 // Referencias a los elementos de la página
 let contenedor = document.getElementById("contenedor");
@@ -19,7 +18,17 @@ let filtroDuracionSel = document.getElementById("filtro-duracion-sel");
 let filtroDuracionMin = document.getElementById("filtro-duracion-min");
 let filtroDuracionMax = document.getElementById("filtro-duracion-max");
 
-// Cargo los filtros
+// Referencias de los filtros móviles (Toda la parte de sincronizar los filtros la ha hecho la IA)
+let filtroFechaMobile = document.getElementById("filtro-fecha-mobile");
+let fechaAnteriorMobile = document.getElementById("filtro-anterior-mobile");
+let fechaSiguienteMobile = document.getElementById("filtro-siguiente-mobile");
+let filtroGeneroMobile = document.getElementById("filtro-generos-mobile");
+let filtroIdiomasMobile = document.getElementById("filtro-idiomas-mobile");
+let filtroDuracionMobile = document.getElementById("filtro-duracion-mobile");
+let filtroDuracionSelMobile = document.getElementById("filtro-duracion-sel-mobile");
+let filtroDuracionMinMobile = document.getElementById("filtro-duracion-min-mobile");
+let filtroDuracionMaxMobile = document.getElementById("filtro-duracion-max-mobile");
+
 // Datos de los filtros a coger
 let duracionMin = Number.MAX_VALUE;
 let duracionMax = Number.MIN_VALUE;
@@ -35,13 +44,22 @@ let iFecha = 0;
 // Array de las peliculas a mostrar dependiendo de los filtros
 let peliculasMostrar = [];
 
-// Cojo las peliculas y las sesiones de la API
-const peliculas = await obtenerPeliculas();
-const sesiones = await obtenerSesiones();
+// Cojo las peliculas de la API, controlando que se conecte
+let peliculas = [];
+let errorAPI = false;
+
+try {
+    peliculas = await obtenerPeliculasConSesiones();
+} catch (error) {
+    console.error("Error al obtener las películas:", error);
+    errorAPI = true;
+}
 
 // Funcion que carga los filtros
 async function cargarFiltros() {
-
+    if (errorAPI) {
+        return;
+    }
     // Recorro las peliculas para conseguir las duraciones y los generos
     for(let pelicula of peliculas) {
 
@@ -54,73 +72,90 @@ async function cargarFiltros() {
                 duracionMax = pelicula.duracion;
             }
             generos.add(pelicula.genero);
+
+            // Recorro las sesiones para conseguir los idiomas y las fechas
+            for(let sesion of pelicula.sesiones) {
+                idiomas.add(sesion.idioma);
+                let fechaHora = new Date(sesion.fecha_hora_inicio);
+                let fecha = fechaHora.getDate() + "/" + (fechaHora.getMonth() + 1) + "/" + fechaHora.getFullYear();
+                fechas.add(fecha);
+            }
         }
     }
     duracionSeleccionada = duracionMax;
     filtroDuracionSel.textContent = duracionSeleccionada;
 
-    // Recorro las sesiones para conseguir los idiomas y las fechas
-    for(let sesion of sesiones) {
-        idiomas.add(sesion.idioma);
-        let fechaHora = new Date(sesion.fecha_hora_inicio);
-        let fecha = fechaHora.getDate() + "/" + fechaHora.getMonth() + "/" + fechaHora.getFullYear();
-        fechas.add(fecha);
-    }
-
     // Guardo las fechas en un array y las ordeno
     arrFechas = Array.from(fechas);
-    arrFechas.sort(function(a,b) {
-        return new Date(b.date) - new Date(a.date);
+    arrFechas.sort((a, b) => {
+    let [diaA, mesA, anioA] = a.split("/").map(Number);
+    let [diaB, mesB, anioB] = b.split("/").map(Number);
+
+    return new Date(anioA, mesA - 1, diaA) -
+           new Date(anioB, mesB - 1, diaB);
     });
     filtroFecha.textContent = arrFechas[iFecha];
 
-    // Recorro los generos para crear el select con las options
+    // Creo las opciones de género en ambos selects
     filtroGenero.innerHTML = "";
-    let option = document.createElement("option");
-    option.textContent = "Todas";
-    filtroGenero.appendChild(option);
+    filtroGeneroMobile.innerHTML = "";
+
+    let optionTodas = document.createElement("option");
+    optionTodas.textContent = "Todas";
+    optionTodas.value = "Todas";
+
+    filtroGenero.appendChild(optionTodas.cloneNode(true));
+    filtroGeneroMobile.appendChild(optionTodas);
+
     generos.forEach(genero => {
         let option = document.createElement("option");
         option.textContent = genero;
-        option.setAttribute("value", genero);
-        filtroGenero.appendChild(option);
+        option.value = genero;
+
+        filtroGenero.appendChild(option.cloneNode(true));
+        filtroGeneroMobile.appendChild(option);
     });
 
-    // Recorro los idiomas para crear los checkboxes
+    // Creo los checkboxes de idiomas en ambos menús
     filtroIdiomas.innerHTML = "";
+    filtroIdiomasMobile.innerHTML = "";
+
+    idiomasSeleccionados = Array.from(idiomas);
+
     idiomas.forEach(idioma => {
+        // Creo el checkbox de escritorio
         let input = document.createElement("input");
         input.classList.add("form-check-input");
-        input.setAttribute("type", "checkbox");
-        input.setAttribute("id", idioma);
-        input.setAttribute("checked", true);
-        input.setAttribute("value", idioma);
-        idiomasSeleccionados.push(idioma);
+        input.type = "checkbox";
+        input.id = "idioma-" + idioma;
+        input.checked = true;
+        input.value = idioma;
 
         let label = document.createElement("label");
         label.classList.add("form-check-label");
-        label.setAttribute("for", idioma);
+        label.htmlFor = input.id;
         label.textContent = idioma;
 
-        let br = document.createElement("br");
         filtroIdiomas.appendChild(input);
         filtroIdiomas.appendChild(label);
-        filtroIdiomas.appendChild(br);
+        filtroIdiomas.appendChild(document.createElement("br"));
 
-        // Evento de los checkbox para añadir o quitar del array el idioma clickado
-        input.addEventListener("change", () => {
-            if(!input.checked) {
-                let i = idiomasSeleccionados.indexOf(input.value);
-                if(i > -1) {
-                    idiomasSeleccionados.splice(i, 1);
-                }
-            }
-            else {
-                idiomasSeleccionados.push(input.value);
-            }
-            cargarPeliculas();
-        });
+        // Creo el checkbox móvil
+        let inputMobile = document.createElement("input");
+        inputMobile.classList.add("form-check-input");
+        inputMobile.type = "checkbox";
+        inputMobile.id = "idioma-mobile-" + idioma;
+        inputMobile.checked = true;
+        inputMobile.value = idioma;
 
+        let labelMobile = document.createElement("label");
+        labelMobile.classList.add("form-check-label");
+        labelMobile.htmlFor = inputMobile.id;
+        labelMobile.textContent = idioma;
+
+        filtroIdiomasMobile.appendChild(inputMobile);
+        filtroIdiomasMobile.appendChild(labelMobile);
+        filtroIdiomasMobile.appendChild(document.createElement("br"));
     });
 
     filtroDuracion.setAttribute("min", duracionMin);
@@ -128,6 +163,17 @@ async function cargarFiltros() {
     filtroDuracion.setAttribute("value", duracionMax);
     filtroDuracionMin.textContent = duracionMin;
     filtroDuracionMax.textContent = duracionMax;
+
+    // Configuro también el range móvil
+    filtroDuracionMobile.min = duracionMin;
+    filtroDuracionMobile.max = duracionMax;
+    filtroDuracionMobile.value = duracionMax;
+
+    filtroDuracionMinMobile.textContent = duracionMin;
+    filtroDuracionMaxMobile.textContent = duracionMax;
+
+    // Sincronizo los filtros inicialmente
+    sincronizarFiltros();
 }
 
 // Funcion mete en el array de peliculas a mostrar las peliculas que cumplan con los filtros
@@ -148,25 +194,20 @@ async function cargarPeliculas() {
                 if(generoSeleccinado == "Todas" || generoSeleccinado == pelicula.genero) {
 
                     // Recorro las sesiones
-                    for(let sesion of sesiones) {
+                    for(let sesion of pelicula.sesiones) {
+                        // Cojo las sesiones de los idiomas seleccionados
+                        if(idiomasSeleccionados.indexOf(sesion.idioma) > -1) {
+                            let fechaHora = new Date(sesion.fecha_hora_inicio);
+                            let fecha = fechaHora.getDate() + "/" + (fechaHora.getMonth() + 1) + "/" + fechaHora.getFullYear();
 
-                        // Cojo las sesiones de la pelicula
-                        if(sesion.pelicula == pelicula.id) {
+                            // Por ultimo compruebo la fecha seleccionada
+                            if(fecha == filtroFecha.textContent) {
 
-                            // Cojo las sesiones de los idiomas seleccionados
-                            if(idiomasSeleccionados.indexOf(sesion.idioma) > -1) {
-                                let fechaHora = new Date(sesion.fecha_hora_inicio);
-                                let fecha = fechaHora.getDate() + "/" + fechaHora.getMonth() + "/" + fechaHora.getFullYear();
+                                // Si se cumplen todos los requisitos, se añade la pelicula
+                                peliculasMostrar.push(pelicula);
 
-                                // Por ultimo compruebo la fecha seleccionada
-                                if(fecha == filtroFecha.textContent) {
-
-                                    // Si se cumplen todos los requisitos, se añade la pelicula
-                                    peliculasMostrar.push(pelicula);
-
-                                    // Y se hace un break para salir del for de la sesiones
-                                    break;
-                                }
+                                // Y se hace un break para salir del for de la sesiones
+                                break;
                             }
                         }
                     }        
@@ -181,6 +222,24 @@ async function cargarPeliculas() {
 async function dibujarPeliculas() {
     // Vacio el contenedor de peliculas
     contenedorPeliculas.innerHTML = "";
+
+    // Compruebo si ha fallado la API
+    if (errorAPI) {
+        let mensaje = document.createElement("div");
+        mensaje.classList.add("card");
+        mensaje.classList.add("my-3");
+        mensaje.classList.add("p-3");
+        mensaje.setAttribute("role", "alert");
+
+        mensaje.innerHTML = `
+            <h4 class="alert-heading">Ha ocurrido un error</h4>
+            <p>No se ha podido conectar con el servidor.</p>
+            <p>Reccarga la página o inténtalo de nuevo más tarde.</p>`;
+
+        contenedorPeliculas.appendChild(mensaje);
+        deshabilitarFiltros();
+        return;
+    }
 
     if(peliculasMostrar.length == 0) {
         let h2 = document.createElement("h2");
@@ -240,17 +299,15 @@ async function dibujarPeliculas() {
 
         divDatosExtra.appendChild(divExtra);
 
-        // Creo un mapa de idioma->array de IDs de sesiones
+        // Creo un mapa de idioma -> array de sesiones
         let map = new Map();
-        sesiones.forEach(sesion => {
-            if(sesion.pelicula == pelicula.id) {
-                if(map.get(sesion.idioma) == null) {
-                    map.set(sesion.idioma, []);
-                }
-                let sesiones = map.get(sesion.idioma);
-                sesiones.push(sesion.id)
-                map.set(sesion.idioma, sesiones);
+
+        pelicula.sesiones.forEach(sesion => {
+            if(!map.has(sesion.idioma)) {
+                map.set(sesion.idioma, []);
             }
+
+            map.get(sesion.idioma).push(sesion);
         });
 
         let divSesiones = document.createElement("div");
@@ -275,14 +332,13 @@ async function dibujarPeliculas() {
             // Recorro el array de sesiones del idioma y por cada uno creo un boton con la hora
             // TODO: añadir el evento al boton que redirija a la pagina de reserva
             for(let sesion of sesiones) {
-                let datosSesion = await obtenerSesionPorId(sesion);
                 let divSesi = document.createElement("div");
                 divSesi.classList.add("col");
 
                 let boton = document.createElement("button");
                 boton.classList.add("btn");
                 boton.classList.add("btn-primary");
-                let fechaHora = new Date(datosSesion.fecha_hora_inicio);
+                let fechaHora = new Date(sesion.fecha_hora_inicio);
                 let hora = fechaHora.getHours().toString();
                 let minutos = fechaHora.getMinutes().toString();
 
@@ -313,47 +369,168 @@ async function dibujarPeliculas() {
     }
 }
 
+// Sincroniza los valores de los filtros de escritorio y móvil
+function sincronizarFiltros() {
+
+    // Fecha
+    filtroFecha.textContent = arrFechas[iFecha];
+    filtroFechaMobile.textContent = arrFechas[iFecha];
+
+    // Botones de fecha
+    fechaAnterior.disabled = iFecha === 0;
+    fechaAnteriorMobile.disabled = iFecha === 0;
+
+    fechaSiguiente.disabled = iFecha === arrFechas.length - 1;
+    fechaSiguienteMobile.disabled = iFecha === arrFechas.length - 1;
+
+    // Género
+    filtroGenero.value = generoSeleccinado;
+    filtroGeneroMobile.value = generoSeleccinado;
+
+    // Duración
+    filtroDuracion.value = duracionSeleccionada;
+    filtroDuracionMobile.value = duracionSeleccionada;
+
+    filtroDuracionSel.textContent = duracionSeleccionada;
+    filtroDuracionSelMobile.textContent = duracionSeleccionada;
+
+    filtroDuracionMinMobile.textContent = duracionMin;
+    filtroDuracionMaxMobile.textContent = duracionMax;
+
+    filtroDuracionMin.textContent = duracionMin;
+    filtroDuracionMax.textContent = duracionMax;
+
+    // Idiomas
+    document.querySelectorAll("#filtro-idiomas input, #filtro-idiomas-mobile input")
+        .forEach(input => {
+            input.checked = idiomasSeleccionados.includes(input.value);
+        });
+}
+
+function deshabilitarFiltros() {
+
+    // Selecciono todos los controles de ambos menús
+    let filtros = document.querySelectorAll(
+        "#filtro-anterior, " +
+        "#filtro-siguiente, " +
+        "#filtro-generos, " +
+        "#filtro-duracion, " +
+        "#filtro-anterior-mobile, " +
+        "#filtro-siguiente-mobile, " +
+        "#filtro-generos-mobile, " +
+        "#filtro-duracion-mobile, " +
+        "#filtro-idiomas input, " +
+        "#filtro-idiomas-mobile input"
+    );
+
+    filtros.forEach(filtro => {
+        filtro.disabled = true;
+    });
+}
+
 // EVENTOS DE FILTROS
-fechaAnterior.addEventListener("click", () => {
-    iFecha--;
-    filtroFecha.textContent = arrFechas[iFecha];
-    if(iFecha == 0) {
-        fechaAnterior.setAttribute("disabled", "true");
-    }
-    fechaSiguiente.removeAttribute("disabled");
-    cargarPeliculas();
-});
 
-fechaSiguiente.addEventListener("click", () => {
-    iFecha++;
-    filtroFecha.textContent = arrFechas[iFecha];
-    if(iFecha == arrFechas.length - 1) {
-        fechaSiguiente.setAttribute("disabled", "true");
-    }
-    fechaAnterior.removeAttribute("disabled");
-    cargarPeliculas();
-});
+// Función para cambiar de fecha
+function cambiarFecha(direccion) {
+    iFecha += direccion;
 
-// Evento que carga las peliculas dependiendo del genero
+    sincronizarFiltros();
+    cargarPeliculas();
+}
+
+// Fecha anterior
+fechaAnterior.addEventListener("click", () => cambiarFecha(-1));
+fechaAnteriorMobile.addEventListener("click", () => cambiarFecha(-1));
+
+// Fecha siguiente
+fechaSiguiente.addEventListener("click", () => cambiarFecha(1));
+fechaSiguienteMobile.addEventListener("click", () => cambiarFecha(1));
+
+
+// GÉNERO
+function cambiarGenero(valor) {
+    generoSeleccinado = valor;
+
+    sincronizarFiltros();
+    cargarPeliculas();
+}
+
 filtroGenero.addEventListener("change", () => {
-    generoSeleccinado = filtroGenero.value;
-    cargarPeliculas();
+    cambiarGenero(filtroGenero.value);
 });
 
-// evento que carga las peliculas dependiendo de la duracion
-// este evento ocurre cuando se levanta el click del range
-filtroDuracion.addEventListener("change", ()=> {
-    duracionSeleccionada = filtroDuracion.value;
-    cargarPeliculas();
+filtroGeneroMobile.addEventListener("change", () => {
+    cambiarGenero(filtroGeneroMobile.value);
 });
 
-// Evento que cambia el span idnicando los minutos seleccionados
-// este evento cambia a medida que se arrastra el range
+
+// IDIOMAS
+function cambiarIdioma(input) {
+
+    if (input.checked) {
+        if (!idiomasSeleccionados.includes(input.value)) {
+            idiomasSeleccionados.push(input.value);
+        }
+    }
+    else {
+        let i = idiomasSeleccionados.indexOf(input.value);
+
+        if (i > -1) {
+            idiomasSeleccionados.splice(i, 1);
+        }
+    }
+
+    sincronizarFiltros();
+    cargarPeliculas();
+}
+
+// Escucho los cambios de los idiomas de escritorio
+filtroIdiomas.addEventListener("change", (event) => {
+    if (event.target.type === "checkbox") {
+        cambiarIdioma(event.target);
+    }
+});
+
+// Escucho los cambios de los idiomas móviles
+filtroIdiomasMobile.addEventListener("change", (event) => {
+    if (event.target.type === "checkbox") {
+        cambiarIdioma(event.target);
+    }
+});
+
+
+// DURACIÓN
+function cambiarDuracion(valor, actualizarPeliculas = false) {
+    duracionSeleccionada = Number(valor);
+
+    sincronizarFiltros();
+
+    if (actualizarPeliculas) {
+        cargarPeliculas();
+    }
+}
+
+// Escritorio
 filtroDuracion.addEventListener("input", () => {
-    filtroDuracionSel.textContent = filtroDuracion.value;
+    cambiarDuracion(filtroDuracion.value);
 });
 
-cargarFiltros();
-cargarPeliculas();
+filtroDuracion.addEventListener("change", () => {
+    cargarPeliculas();
+});
 
-    
+// Móvil
+filtroDuracionMobile.addEventListener("input", () => {
+    cambiarDuracion(filtroDuracionMobile.value);
+});
+
+filtroDuracionMobile.addEventListener("change", () => {
+    cargarPeliculas();
+});
+
+if (errorAPI) {
+    dibujarPeliculas();
+} else {
+    cargarFiltros();
+    cargarPeliculas();
+}
