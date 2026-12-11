@@ -3,71 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <title>Administrar Salas, Sesiones y Asientos</title>
 </head>
 <body>
-    <div> 
-        <div>
-            <h2>Administrar Salas</h2>
-            <table id="salas">
+    <div class="container-fluid"> 
+        <div class=" row border rounded-3 overflow-auto">
+            <h2 class="text-center">Administrar Salas</h2>
+            <table id="salas" class="table table-striped mb-0">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Numero</th>
+                        <th scope="col">Capacidad</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Sesiones</th>
+                    </tr>
+                    <!---Boceto de la fila por cada Sala-->
+                    <tbody>
+                    <tr>
+                        <td>AA</td>
+                        <td>BB</td>
+                        <td>CC</td>
+                        <td>DD</td>
+                        <td><button class="btn btn-primary btn-sm"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#sesiones1">
+                            Detalles</button></td>
+                    </tr>
+                </tbody>    
+            </table>
+        </div>
+        <!---Desplegable oculto que aparece cuando se quieren ver las sesiones de una sala-->
+        <div class="collapse" id="sesiones1">
+            <h3 class="text-center">Administrar Sesiones de [SALA]</h3>
+            <table id="sesiones" class="table table-striped mb-0">
                 <tr>
-                    <th>ID</th>
-                    <th>Numero</th>
-                    <th>Capacidad</th>
-                    <th>Tipo</th>
+                    <th scope="col">ID</th>
+                    <th scope="col">Pelicula</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Hora Inicio-Hora Fin</th>
+                    <th scope="col">Asientos</th>
                 </tr>
-                <!---Boceto de la fila por cada Sala-->
+                <!---Boceto de la fila por cada sesion-->
+                <tbody>
                 <tr>
                     <td>AA</td>
                     <td>BB</td>
                     <td>CC</td>
                     <td>DD</td>
+                    <td><button class="btn btn-primary btn-sm"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#asientos">
+                            Detalles</button></td>
                 </tr>
+                </tbody>
             </table>
         </div>
-        <!---Desplegable oculto que aparece cuando una sala es seleccionada-->
-        <div>
-            <h3>Administrar Sesiones</h3>
-            <table id="sesiones">
-                <tr>
-                    <th>ID</th>
-                    <th>Pelicula</th>
-                    <th>Fecha</th>
-                    <th>Hora Inicio-Hora Fin</th>
-                </tr>
-                <!---Boceto de la fila por cada sesion-->
-                <tr>
-                    <td>AA</td>
-                    <td>BB</td>
-                    <td>CC</td>
-                    <td>DD</td>
-                </tr>
-            </table>
+        <!--Desplegable oculto con los asientos comprados que aparece cuando se pulsa el boton de detalles en sesion-->
+        <div id="asientos" class="collapse row">
+            <div class="col-6">
+            <h6>Administrar Asientos Comprados</h6>
+                <table id="Comprados" class="table table-striped mb-0">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Fila</th>
+                        <th scope="col">Numero</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Ocupado</th>
+                    </tr>
+                    <!---Boceto de la fila por cada Asiento-->
+                    <tbody>
+                    <tr>
+                        <td>JHG567</td>
+                        <td>A</td>
+                        <td>777</td>
+                        <td>DD</td>
+                        <td>False / True</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!--Desplegable oculto con los asientos libres que aparece cuando se pulsa el boton de detalles en sesion-->
+            <div class="col-6">
+                <h6>Administrar Asientos Libres</h6>
+                <table id="Libres" class="table table-striped mb-0">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Fila</th>
+                        <th scope="col">Numero</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Ocupado</th>
+                    </tr>
+                    <!---Boceto de la fila por cada Asiento-->
+                    <tbody>
+                    <tr>
+                        <td>JHG567</td>
+                        <td>A</td>
+                        <td>777</td>
+                        <td>DD</td>
+                        <td>False / True</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
-        <!--Desplegable oculto que paparece cuando se seleciona una sala-->
-        <div>
-            <h3>Administrar Asientos</h3>
-            <table id="Asientos">
-                <tr>
-                    <th>ID</th>
-                    <th>Fila</th>
-                    <th>Numero</th>
-                    <th>Tipo</th>
-                    <th>Ocupado</th>
-                </tr>
-                <!---Boceto de la fila por cada sesion-->
-                <tr>
-                    <td>JHG567</td>
-                    <td>A</td>
-                    <td>777</td>
-                    <td>DD</td>
-                    <td>False / True</td>
-                </tr>
-            </table>
-        </div>
-
-    </div>
-    
-    
+    </div> 
+    <!-- Script añadido para que el collapse de bootStrap funcione correctamente -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js" integrity="sha512-e+7khtwPXnlvjbSjbxVllU8uzgqxAQhYZ1II5AyKC8G/IGlMsYo+YaUUea4Dnfv6adjq7+dOMPXFKOPTPfHJAQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </body>
 </html>
