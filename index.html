@@ -10,19 +10,21 @@
 </head>
 <body>
     <div class="container-fluid vh-100" id="contenedor">
-        <div class="">
-            <a class="text-decoration-none btn flex-fill text-center" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample"><i class="bi bi-person-circle"></i></a>
+        <div>
+            <a class="text-decoration-none btn btn-primary text-center m-1" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample"><i class="bi bi-person-circle"></i></a>
             <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
                 <div class="offcanvas-header">
                     <h5 class="offcanvas-title" id="offcanvasExampleLabel">Login</h5>
                     <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
                 </div>
-                <div class="offcanvas-body">
+                <div class="offcanvas-body" id="offcanvas-panel">
                     <form>
-                        <input class="form-control" type="text" id="username" placeholder="Nombre de usuario...">
-                        <input class="form-control" type="password" id="password" placeholder="Contraseña...">
-                        <button class="btn" type="button">INICAR SESION</button>
-                        <button class="btn" type="button">REGISTRARSE</button>
+                        <input class="form-control m-1 flex-fill" type="email" id="email" placeholder="Email...">
+                        <input class="form-control m-1 flex-fill" type="password" id="password" placeholder="Contraseña...">
+                        <div class="d-flex">
+                            <button class="btn btn-primary m-1 flex-fill" type="button" id="btn-login">INICAR SESION</button>
+                            <button class="btn btn-primary m-1 flex-fill" type="button" id="btn-registro">REGISTRARSE</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -245,5 +247,6 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
     <script src="js/index.js" type="module"></script>
+    <script src="js/login.js" type="module"></script>
 </body>
 </html>

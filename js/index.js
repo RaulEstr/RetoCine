@@ -1,5 +1,5 @@
 // Importo las funciones que voy a utilizar 
-import { obtenerPeliculas, obtenerSesiones, obtenerSesionPorId, obtenerPeliculasConSesiones } from "./peticiones.js";
+import { obtenerPeliculasConSesiones } from "./peticiones.js";
 
 // TODO: la imagen, que todavia esta con el placeholder
 // TODO: hacer que los filtros sean dependientes del dia
@@ -316,12 +316,16 @@ async function dibujarPeliculas() {
             let divSesionesIdioma = document.createElement("div");
             divSesionesIdioma.classList.add("row");
 
+            let divIdi = document.createElement("div");
+            divIdi.classList.add("d-flex");
+
             let divIdioma = document.createElement("div");
-            divIdioma.classList.add("col-2");
+            divIdioma.classList.add("flex-start");
+            divIdioma.classList.add("m-1");
             divIdioma.textContent = idioma;
 
             let divSeparador = document.createElement("div");
-            divSeparador.classList.add("col");
+            divSeparador.classList.add("flex-fill");
             divSeparador.innerHTML = "<hr>";
 
             let divSesis = document.createElement("div");
@@ -356,8 +360,11 @@ async function dibujarPeliculas() {
                 divSesis.appendChild(divSesi);
             }
 
-            divSesionesIdioma.appendChild(divIdioma);
-            divSesionesIdioma.appendChild(divSeparador);
+            divSesionesIdioma.appendChild(divIdi);
+            divIdi.appendChild(divIdioma);
+            divIdi.appendChild(divSeparador);
+            // divSesionesIdioma.appendChild(divIdioma);
+            // divSesionesIdioma.appendChild(divSeparador);
             divSesionesIdioma.append(divSesis);
             divSesiones.appendChild(divSesionesIdioma);
         };
