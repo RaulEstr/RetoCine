@@ -27,6 +27,27 @@ async function peticionDelete(ruta) {
   return true;
 }
 
+async function peticionPatch(ruta,datos){
+  // pasarle los datos al body
+  const url = `${API_BASE_URL}/${ruta}`;
+
+  const respuesta = await fetch(url,{
+                  method: "PATCH",
+                  headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                  },
+                 body: JSON.stringify(datos)
+                });
+
+
+  if (!respuesta.ok) {
+    throw new Error(`Error HTTP ${respuesta.status} al consultar ${url}`);
+  }
+
+}
+
+
 // --- Películas ---
 export async function obtenerPeliculas() {
   return peticionGet("peliculas/");
@@ -38,6 +59,11 @@ export async function obtenerPeliculaPorId(id) {
  
 export async function borrarPelicula(id){
     return peticionDelete(`peliculas/${id}/`);
+}
+
+export async function modificarPeliculaPorId(id,datos){
+  
+  return peticionPatch(`peliculas/${id}/`,datos);
 }
 
 // --- Salas ---

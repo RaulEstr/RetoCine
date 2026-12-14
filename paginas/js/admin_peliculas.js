@@ -1,23 +1,50 @@
-import {obtenerPeliculas,obtenerPeliculaPorId,borrarPelicula} from '../js/peticiones.js'
+import {obtenerPeliculas,obtenerPeliculaPorId,borrarPelicula,modificarPeliculaPorId} from '../js/peticiones.js'
 //obetener el contenedor donde iran la peliculas
 const contenedor = document.getElementById("contenerPeliculas");
+const ventanaModal = document.getElementById("dialogo");
+const formularioModal=document.getElementById("formulario");
+
+async function dialogModificador(id){
+
+    const pelicula= await obtenerPeliculaPorId(id);
+    //escribitr en el formulario los valor que tiene en la base de datos asi es mas facil modificarlos
+    formularioModal.elements["titulo"].value=pelicula.titulo
+    formularioModal.elements["resumen"].value=pelicula.resumen
+    formularioModal.elements["genero"].value=pelicula.genero
+    formularioModal.elements["duracion"].value=pelicula.duracion
+      
+}
+
+
+ventanaModal.addEventListener("close",()=>{
+
+    if(ventanaModal.returnValue==="ok"){
+        //guardar los valores del formulario
+        //crear en body de lo que se va a enviar al patch
+        const modificacion={
+            titulo: formularioModal.elements["titulo"].value,
+            resumen: formularioModal.elements["resumen"].value,
+            genero: formularioModal.elements["genero"].value,
+            duracion: Number(formularioModal.elements["duracion"].value)
+        };
+        //console.log(modificacion);
+        //console.log(JSON.stringify(modificacion));
+        //obtener el id de la pelicula que esta sindo modificada
+        const idModificado=formularioModal.elements["identificador"].value;
+        //enviarle a la funcion el if y el body de lo que tiene que modificar
+        modificarPeliculaPorId(idModificado,modificacion);
+        location.reload();
+        //console.log(formularioModal.elements["identificador"].value)
+
+    }
+});
+
 
 async function llenarPeliculas() {
     const peliculas= await obtenerPeliculas();
     peliculas.forEach(peli => {
         let identificador= `${peli.id}`;
-        // const fila=`
-        //     <article class='col-5 col-md-3 m-md-2 border border-dark'>
-        //         <h3>${peli.titulo}</h3>
-        //         <img src="https://m.media-amazon.com/images/M/MV5BNWIyNmU5MGYtZDZmNi00ZjAwLWJlYjgtZTc0ZGIxMDE4ZGYwXkEyXkFqcGc@._V1_QL75_UY562_CR1,0,380,562_.jpg"
-        //         alt="pelicula" class="rounded img-thumbnail">
-        //         <p>${peli.resumen}</p>
-        //         <p>${peli.genero}</p>
-        //         <p>${peli.duracion} minutos</p>
-        //         <button class="btn btn-info">MODIFICAR</button>
-        //     </article>
-        // `;
-
+    
         //crear articulo
         const article = document.createElement('article');
         article.classList.add('col-5', 'col-md-3', 'm-md-2', 'border', 'border-dark');
@@ -46,8 +73,13 @@ async function llenarPeliculas() {
         const btnBorrar = document.createElement('button');
         btnBorrar.textContent = 'BORRAR';
         btnBorrar.classList.add('btn', 'btn-danger');
-        btnBorrar.addEventListener("click",()=>{borrarPelicula(identificador)});
-        
+        //asignarle la funcion de borrar al boton
+        btnBorrar.addEventListener("click", async ()=>{await borrarPelicula(identificador)});
+        //asignarle al boto modificar primero darle el valor del id al input oculto de "identificador", luego asignale los valores originales al formulario y por ultimo enseñar la ventana
+        btnModificar.addEventListener("click", ()=>formularioModal.elements["identificador"].value=identificador)
+        btnModificar.addEventListener("click",()=>dialogModificador(identificador))
+        btnModificar.addEventListener("click",()=>ventanaModal.showModal())
+
         article.append(
         titulo,
         img,
@@ -63,7 +95,7 @@ async function llenarPeliculas() {
 
 }
 llenarPeliculas();
-// Usar un dialog y asignale un formulario para las modificaciones
+
 
 
 
