@@ -15,19 +15,12 @@
             <table id="compras" class="table table-bordered p-3">
                 <tr>
                     <th>ID Compra</th>
-                    <th>ID Usuario</th>
-                    <th>ID Entradas</th>
-                    <th>Fecha Compra</th>
+                    <th>Fecha</th>
                     <th>Precio Total</th>
+                    <th>ID usuario</th>
+                    <th>Entradas</th>
                 </tr>
-                <tbody>
-                    <tr>
-                        <td>A </td>
-                        <td>B </td>
-                        <td><button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#entradasComp" aria-expanded="false" aria-controls="entradasComp"> Detalles</button></td>
-                        <td>D </td>
-                        <td>E </td>
-                    </tr>
+                <tbody id="cuerpoCompra">
                 </tbody>   
             </table>
         </div>
@@ -40,28 +33,14 @@
                     <th>ID Asiento</th>
                     <th>ID Sesion</th>
                     <th>Precio</th>
-                    <th>Fecha Compra</th>
                 </tr>
-                <tbody>
-                <tr>
-                    <td>Ejemplo1</td>
-                    <td>Ejemplo1</td>
-                    <td>Ejemplo1</td>
-                    <td>Ejemplo1</td>
-                    <td>Ejemplo1</td>
-                </tr>
-                <tr>
-                    <td>Ejemplo2</td>
-                    <td>Ejemplo2</td>
-                    <td>Ejemplo2</td>
-                    <td>Ejemplo2</td>
-                    <td>Ejemplo2</td>
-                </tr>
+                <tbody id="cuerpoEntradas">
                 </tbody>
             </table>
         </div>
     </div>
     <!-- Script añadido para que el collapse de bootStrap funcione correctamente -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js" integrity="sha512-e+7khtwPXnlvjbSjbxVllU8uzgqxAQhYZ1II5AyKC8G/IGlMsYo+YaUUea4Dnfv6adjq7+dOMPXFKOPTPfHJAQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script type="module" src="../js/admin_compras.js"></script>
 </body>
 </html>

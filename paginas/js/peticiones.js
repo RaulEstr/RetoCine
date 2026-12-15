@@ -92,6 +92,10 @@ async function obtenerSesiones() {
 async function obtenerSesionPorId(id) {
   return peticionGet(`sesiones/${id}/`);
 }
+
+async function modificarSesionPorId(id){
+  return peticionPatch(`sesiones/${id}/`)
+}
  
 // --- Usuarios ---
 export async function obtenerUsuarios() {
@@ -103,12 +107,19 @@ export async function obtenerUsuarioPorId(id) {
 }
  
 // --- Compras ---
-async function obtenerCompras() {
+export async function obtenerCompras() {
   return peticionGet("compras/");
 }
  
-async function obtenerCompraPorId(id) {
+export async function obtenerCompraPorId(id) {
   return peticionGet(`compras/${id}/`);
+}
+
+export async function obtenerEntradasCompra(idCompra) {
+const respuesta = await fetch("http://127.0.0.1:8000/api/entradas/");
+const entradas = await respuesta.json();
+
+return entradas.filter(entrada => entrada.compra === Number(idCompra));
 }
  
 // --- Entradas ---
