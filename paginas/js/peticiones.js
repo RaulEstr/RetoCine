@@ -13,7 +13,7 @@ async function peticionGet(ruta) {
  
   return respuesta.json();
 }
-
+//el comando de borrado da error 409 conflicto 
 async function peticionDelete(ruta) {
     const url = `${API_BASE_URL}/${ruta}`;
     console.log("url "+url)
