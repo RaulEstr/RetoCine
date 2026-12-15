@@ -8,29 +8,34 @@
     <title>Panel de Administracion de Peliculas</title>
 </head>
 <body>
-    <div class="container-fluid">
+    <div class="container-fluid ">
         <h2 class="text-center border-bottom">Administrar peliculas</h2>
-        <div class="d-flex px-4 gap-5">
-            <article>
-                <h3>Titulo Pelicula</h3>
-                <img src="#" alt="#">
-                <p>Descripcion....</p>
-                <p>Genero: </p>
-                <p>Duracion: 9999</p>
-                <button class="btn btn-info">MODIFICAR</button>
-                <button class="btn btn-danger">BORRAR</button>
-            </article>
-            <article>
-                <h3>Titulo Pelicula 2</h3>
-                <img src="#" alt="#">
-                <p>Descripcion 2....</p>
-                <p>Genero:</p>
-                <p>Duracion: 99992</p>
-                <button class="btn btn-info">MODIFICAR</button>
-                <button class="btn btn-danger">BORRAR</button>
-            </article> 
+        <div class="px-md-4 gap-md-5 row d-flex justify-content-center" id="contenerPeliculas">
         </div>
     </div>
-    
+
+    <dialog id="dialogo">
+        <form method="dialog" id="formulario">
+            <h2>PRUEBA</h2>
+                <input type="hidden" name="identificador">
+
+                <label>Titulo: </label>
+                <input type="text" name="titulo"><br>
+
+                <label>Resumen: </label>
+                <input type="text" name="resumen"><br>
+
+                <label>Genero: </label>
+                <input type="text" name="genero"><br>
+
+                <label>Duracion: </label>
+                <input type="number" name="duracion"><br>
+
+            <button type="submit" value="ok">OK</button>
+            <button type="submit" value="nok">Cancelar</button>
+        </form>
+    </dialog>
+
+    <script type="module" src="../js/admin_peliculas.js"></script>
 </body>
 </html>

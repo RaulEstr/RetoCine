@@ -1,0 +1,103 @@
+import {obtenerPeliculas,obtenerPeliculaPorId,borrarPelicula,modificarPeliculaPorId} from '../js/peticiones.js'
+//obetener el contenedor donde iran la peliculas
+const contenedor = document.getElementById("contenerPeliculas");
+const ventanaModal = document.getElementById("dialogo");
+const formularioModal=document.getElementById("formulario");
+
+async function dialogModificador(id){
+
+    const pelicula= await obtenerPeliculaPorId(id);
+    //escribitr en el formulario los valor que tiene en la base de datos asi es mas facil modificarlos
+    formularioModal.elements["titulo"].value=pelicula.titulo
+    formularioModal.elements["resumen"].value=pelicula.resumen
+    formularioModal.elements["genero"].value=pelicula.genero
+    formularioModal.elements["duracion"].value=pelicula.duracion
+      
+}
+
+
+ventanaModal.addEventListener("close",()=>{
+
+    if(ventanaModal.returnValue==="ok"){
+        //guardar los valores del formulario
+        //crear en body de lo que se va a enviar al patch
+        const modificacion={
+            titulo: formularioModal.elements["titulo"].value,
+            resumen: formularioModal.elements["resumen"].value,
+            genero: formularioModal.elements["genero"].value,
+            duracion: Number(formularioModal.elements["duracion"].value)
+        };
+        //console.log(modificacion);
+        //console.log(JSON.stringify(modificacion));
+        //obtener el id de la pelicula que esta sindo modificada
+        const idModificado=formularioModal.elements["identificador"].value;
+        //enviarle a la funcion el if y el body de lo que tiene que modificar
+        modificarPeliculaPorId(idModificado,modificacion);
+        location.reload();
+        //console.log(formularioModal.elements["identificador"].value)
+
+    }
+});
+
+
+async function llenarPeliculas() {
+    const peliculas= await obtenerPeliculas();
+    peliculas.forEach(peli => {
+        let identificador= `${peli.id}`;
+    
+        //crear articulo
+        const article = document.createElement('article');
+        article.classList.add('col-5', 'col-md-3', 'm-md-2', 'border', 'border-dark');
+        //crear titulo
+        const titulo = document.createElement('h3');
+        titulo.textContent = `${peli.titulo}`;
+        //crear imagen
+        const img = document.createElement('img');
+        img.src = "https://m.media-amazon.com/images/M/MV5BNWIyNmU5MGYtZDZmNi00ZjAwLWJlYjgtZTc0ZGIxMDE4ZGYwXkEyXkFqcGc@._V1_QL75_UY562_CR1,0,380,562_.jpg";
+        img.alt = "pelicula";
+        img.classList.add('rounded', 'img-thumbnail');
+        //crear resumen
+        const resumen = document.createElement('p');
+        resumen.textContent = `${peli.resumen}`;
+        //crear genero
+        const genero = document.createElement('p');
+        genero.textContent = peli.genero;
+        //crear duracion
+        const duracion = document.createElement('p');
+        duracion.textContent = `${peli.duracion} minutos`;
+        //crear boton de modificar
+        const btnModificar = document.createElement('button');
+        btnModificar.textContent = 'MODIFICAR';
+        btnModificar.classList.add('btn', 'btn-info');
+        //crear boton para borrar
+        const btnBorrar = document.createElement('button');
+        btnBorrar.textContent = 'BORRAR';
+        btnBorrar.classList.add('btn', 'btn-danger');
+        //asignarle la funcion de borrar al boton
+        btnBorrar.addEventListener("click", async ()=>{await borrarPelicula(identificador)});
+        //asignarle al boto modificar primero darle el valor del id al input oculto de "identificador", luego asignale los valores originales al formulario y por ultimo enseñar la ventana
+        btnModificar.addEventListener("click", ()=>formularioModal.elements["identificador"].value=identificador)
+        btnModificar.addEventListener("click",()=>dialogModificador(identificador))
+        btnModificar.addEventListener("click",()=>ventanaModal.showModal())
+
+        article.append(
+        titulo,
+        img,
+        resumen,
+        genero,
+        duracion,
+        btnModificar,
+        btnBorrar
+        );
+        contenedor.append(article)
+        // contenedor.innerHTML+=fila
+    });
+
+}
+llenarPeliculas();
+
+
+
+
+
+
