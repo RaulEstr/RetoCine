@@ -1,19 +1,9 @@
 import { obtenerUsuarios, obtenerUsuarioPorId } from "./peticiones.js";
 
-let btnlogin = document.getElementById("btn-login");
-let registro = document.getElementById("btn-registro");
-let email = document.getElementById("email");
-let password = document.getElementById("password");
-let offcanvas = document.getElementById("offcanvas-panel");
 let contenidoOffCanvas = offcanvas.innerHTML;
 
 
-btnlogin.addEventListener("click", () => {
-    console.log("AAA")
-});
-
 async function iniciarSesion(event) {
-    console.log("AAA")
     event.preventDefault();
 
     let usuarios = await obtenerUsuarios();
@@ -35,12 +25,18 @@ async function actualizarOffCanvas()  {
     if(localStorage.getItem("isLogged") == "true") {
         offcanvas.innerHTML = "";
         let user = await obtenerUsuarioPorId(localStorage.getItem("userId"));
-        if(user.rol == "ADMIN") {
 
+        switch(user.rol) {
+            case "ADMIN":
+                let button = document.createElement("button");
+                button.textContent = "Administrar películas"
+                break;
+            case "CLIENTE":
 
-        }
-        else {
+                break;
+            case "VIP":
 
+                break;
         }
 
         let logout = document.createElement("button");
@@ -53,6 +49,15 @@ async function actualizarOffCanvas()  {
     }
     else{
         offcanvas.innerHTML = contenidoOffCanvas;
+        let btnlogin = document.getElementById("btn-login");
+        let registro = document.getElementById("btn-registro");
+        let email = document.getElementById("email");
+        let password = document.getElementById("password");
+        let offcanvas = document.getElementById("offcanvas-panel");
+
+        btnlogin.addEventListener("click", () => {
+            console.log("AAA")
+        });
     }
 }
 
