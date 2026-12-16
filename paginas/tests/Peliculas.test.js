@@ -31,14 +31,7 @@ describe('Comprobar Fallos de Pelicula',()=>{
     });
 });
 
-describe('',()=>{
-    it('',async()=>{
 
-
-        expect()
-
-    });
-});
 
 
 

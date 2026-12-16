@@ -71,7 +71,7 @@ export async function obtenerSalas() {
   return peticionGet("salas/");
 }
  
-async function obtenerSalaPorId(id) {
+export async function obtenerSalaPorId(id) {
   return peticionGet(`salas/${id}/`);
 }
  
