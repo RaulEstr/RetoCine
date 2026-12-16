@@ -79,7 +79,7 @@ async function obtenerSalaPorId(id) {
 async function obtenerAsientos() {
   return peticionGet("asientos/");
 }
- /** Por revisar*/
+
 export async function obtenerAsientosPorSesion(idSesion) {
     const respuesta = await fetch(API_BASE_URL+"/asientos/");
     const asientos = await respuesta.json();
@@ -103,7 +103,7 @@ async function obtenerSesionPorId(id) {
 async function modificarSesionPorId(id){
   return peticionPatch(`sesiones/${id}/`)
 }
- /*Por revisar*/ 
+
 export async function obtenerSesionesPorSala(idSala) {
     const respuesta = await fetch(API_BASE_URL+"/sesiones/");
     const sesiones = await respuesta.json();
@@ -130,10 +130,10 @@ export async function obtenerCompraPorId(id) {
 }
 
 export async function obtenerEntradasCompra(idCompra) {
-const respuesta = await fetch(API_BASE_URL+"/entradas/");
-const entradas = await respuesta.json();
+  const respuesta = await fetch(API_BASE_URL+"/entradas/");
+  const entradas = await respuesta.json();
 
-return entradas.filter(entrada => entrada.compra === Number(idCompra));
+  return entradas.filter(entrada => entrada.compra === Number(idCompra));
 }
  
 // --- Entradas ---
