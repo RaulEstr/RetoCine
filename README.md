@@ -8,7 +8,7 @@ Como administrador, puedes gestionar cada sala, añadir y eliminar películas y 
 # Enlaces
 
 - https://raulestr.github.io/RetoCine/
-- [aqui irá en enlace a la API cuando se nos sea propocionado]
+- https://backend-despliegue-atum.onrender.com/api
 - Las imagenes de las peliculas se van a sacar de https://www.omdbapi.com/
 
 # Instrucciones
