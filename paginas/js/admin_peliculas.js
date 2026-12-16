@@ -3,6 +3,8 @@ import {obtenerPeliculas,obtenerPeliculaPorId,borrarPelicula,modificarPeliculaPo
 const contenedor = document.getElementById("contenerPeliculas");
 const ventanaModal = document.getElementById("dialogo");
 const formularioModal=document.getElementById("formulario");
+const miToast=document.getElementById("miToast");
+const cuerpoToast= document.getElementById("cuerpoToast")
 
 async function dialogModificador(id){
 
@@ -18,25 +20,36 @@ async function dialogModificador(id){
 
 ventanaModal.addEventListener("close",()=>{
 
-    if(ventanaModal.returnValue==="ok"){
-        //guardar los valores del formulario
-        //crear en body de lo que se va a enviar al patch
-        const modificacion={
-            titulo: formularioModal.elements["titulo"].value,
-            resumen: formularioModal.elements["resumen"].value,
-            genero: formularioModal.elements["genero"].value,
-            duracion: Number(formularioModal.elements["duracion"].value)
-        };
-        //console.log(modificacion);
-        //console.log(JSON.stringify(modificacion));
-        //obtener el id de la pelicula que esta sindo modificada
-        const idModificado=formularioModal.elements["identificador"].value;
-        //enviarle a la funcion el if y el body de lo que tiene que modificar
-        modificarPeliculaPorId(idModificado,modificacion);
-        location.reload();
-        //console.log(formularioModal.elements["identificador"].value)
+    try {
+        if(ventanaModal.returnValue==="ok"){
+            //guardar los valores del formulario
+            //crear en body de lo que se va a enviar al patch
+            const modificacion={
+                titulo: formularioModal.elements["titulo"].value,
+                resumen: formularioModal.elements["resumen"].value,
+                genero: formularioModal.elements["genero"].value,
+                duracion: Number(formularioModal.elements["duracion"].value)
+            };
+            //console.log(modificacion);
+            //console.log(JSON.stringify(modificacion));
+            //obtener el id de la pelicula que esta sindo modificada
+            const idModificado=formularioModal.elements["identificador"].value;
+            //enviarle a la funcion el if y el body de lo que tiene que modificar
+            const mod= modificarPeliculaPorId(idModificado,modificacion);
 
+            const instanciToast= bootstrap.Toast.getOrCreateInstance(miToast);
+            location.reload();
+            instanciToast.show();
+            
+            //console.log(formularioModal.elements["identificador"].value)
+
+        }
+    } catch (error) {
+        cuerpoToast.innerText="Parece que ah ocurrido un Error"
+        const instanciToast= bootstrap.Toast.getOrCreateInstance(miToast);
+        instanciToast.show();
     }
+    
 });
 
 
