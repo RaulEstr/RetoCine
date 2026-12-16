@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://127.0.0.1:8000/api";
+const API_BASE_URL = "https://backend-despliegue-atum.onrender.com/api";
 
 async function peticionGet(ruta) {
   const url = `${API_BASE_URL}/${ruta}`;
@@ -67,7 +67,7 @@ export async function modificarPeliculaPorId(id,datos){
 }
 
 // --- Salas ---
-async function obtenerSalas() {
+export async function obtenerSalas() {
   return peticionGet("salas/");
 }
  
@@ -79,7 +79,14 @@ async function obtenerSalaPorId(id) {
 async function obtenerAsientos() {
   return peticionGet("asientos/");
 }
- 
+ /** Por revisar*/
+export async function obtenerAsientosPorSesion(idSesion) {
+    const respuesta = await fetch(API_BASE_URL+"/asientos/");
+    const asientos = await respuesta.json();
+
+    return asientos.filter(asiento => asiento.sala === Number(idSesion));
+}
+
 async function obtenerAsientoPorId(id) {
   return peticionGet(`asientos/${id}/`);
 }
@@ -96,7 +103,14 @@ async function obtenerSesionPorId(id) {
 async function modificarSesionPorId(id){
   return peticionPatch(`sesiones/${id}/`)
 }
- 
+ /*Por revisar*/ 
+export async function obtenerSesionesPorSala(idSala) {
+    const respuesta = await fetch(API_BASE_URL+"/sesiones/");
+    const sesiones = await respuesta.json();
+
+    return sesiones.filter(sesion => sesion.sala === Number(idSala));
+}
+
 // --- Usuarios ---
 export async function obtenerUsuarios() {
   return peticionGet("usuarios/");
@@ -116,7 +130,7 @@ export async function obtenerCompraPorId(id) {
 }
 
 export async function obtenerEntradasCompra(idCompra) {
-const respuesta = await fetch("http://127.0.0.1:8000/api/entradas/");
+const respuesta = await fetch(API_BASE_URL+"/entradas/");
 const entradas = await respuesta.json();
 
 return entradas.filter(entrada => entrada.compra === Number(idCompra));
