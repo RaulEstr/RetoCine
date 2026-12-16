@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://127.0.0.1:8000/api";
+const API_BASE_URL = "https://backend-despliegue-atum.onrender.com/api";
 
 async function peticionGet(ruta) {
     const url = `${API_BASE_URL}/${ruta}`;

@@ -3,6 +3,7 @@ import { obtenerUsuarios, obtenerUsuarioPorId } from "./peticiones.js";
 
 // Guardo el panel de login y su contenido
 let offcanvas = document.getElementById("offcanvas-panel");
+let offcanvasLabel = document.getElementById("offcanvasLabel");
 let contenidoOffCanvas = offcanvas.innerHTML;
 
 // Funcion que comprueba que el email introducido existe en la bbdd
@@ -25,29 +26,45 @@ async function actualizarOffCanvas()  {
     if(localStorage.getItem("isLogged") == "true") {
         offcanvas.innerHTML = "";
         let user = await obtenerUsuarioPorId(localStorage.getItem("userId"));
+        offcanvasLabel.textContent = user.nombre + " " + user.apellidos;
 
         // TODO: añadir los enlaces a las paginas
         switch(user.rol) {
             case "ADMIN":
                 let admin = document.createElement("button");
-                admin.textContent = "Administrar cine";
+                admin.classList.add("btn");
+                admin.classList.add("btn-primary");
+                admin.textContent = "ADMINISTRAR CINE";
+
+                admin.addEventListener("click", ()=> {
+                    window.location.href = "paginas/admin/Despliegue_Admin.html";
+                });
+
                 offcanvas.appendChild(admin);
                 break;
             case "CLIENTE":
                 let hacerseVip = document.createElement("button");
+                hacerseVip.classList.add("btn");
+                hacerseVip.classList.add("btn-primary");
                 hacerseVip.textContent = "HACERSE VIP";
                 offcanvas.appendChild(hacerseVip);
                 break;
             case "VIP":
                 let verPromos = document.createElement("verPromos");
+                verPromos.classList.add("btn");
+                verPromos.classList.add("btn-primary");
                 verPromos.textContent = "VER PROMOCIONES";
                 offcanvas.appendChild(verPromos);
                 break;
         }
 
+        let br = document.createElement("br");
+        offcanvas.appendChild(br);
+
         let logout = document.createElement("button");
             logout.classList.add("btn");
             logout.classList.add("btn-primary");
+            logout.classList.add("m-2")
             logout.textContent = "CERRAR SESION";
             logout.addEventListener("click", cerrarSesion);
 
@@ -58,10 +75,8 @@ async function actualizarOffCanvas()  {
         // Tampoco se gestiona el crear usuarios
         offcanvas.innerHTML = contenidoOffCanvas;
         let btnlogin = document.getElementById("btn-login");
-        let registro = document.getElementById("btn-registro");
         let email = document.getElementById("email");
-        let password = document.getElementById("password");
-        
+        offcanvasLabel.textContent = "Login";
 
         btnlogin.addEventListener("click", () => {
             iniciarSesion(email.value);
