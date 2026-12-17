@@ -1,4 +1,5 @@
-const API_BASE_URL = "https://backend-despliegue-atum.onrender.com/api";
+const API_BASE_URL = "http://127.0.0.1:8000/api";
+//Probar que la funcion de crear funciona en la API
 
 async function peticionGet(ruta) {
   const url = `${API_BASE_URL}/${ruta}`;
@@ -13,6 +14,26 @@ async function peticionGet(ruta) {
  
   return respuesta.json();
 }
+
+async function peticionPost(ruta, datos) {
+  const url = `${API_BASE_URL}/${ruta}`;
+
+  const respuesta = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(datos),
+  });
+
+  if (!respuesta.ok) {
+    throw new Error(`Error HTTP ${respuesta.status} al consultar ${url}`);
+  }
+
+  return respuesta.json();
+}
+
 //el comando de borrado da error 409 conflicto 
 async function peticionDelete(ruta) {
     const url = `${API_BASE_URL}/${ruta}`;
@@ -64,6 +85,9 @@ export async function borrarPelicula(id){
 export async function modificarPeliculaPorId(id,datos){
   
   return peticionPatch(`peliculas/${id}/`,datos);
+}
+export async function aniadirPelicula(datos) {
+  return peticionPost(`peliculas/`,datos)
 }
 
 // --- Salas ---

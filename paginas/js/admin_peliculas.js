@@ -1,10 +1,48 @@
-import {obtenerPeliculas,obtenerPeliculaPorId,borrarPelicula,modificarPeliculaPorId} from '../js/peticiones.js'
+import {obtenerPeliculas,obtenerPeliculaPorId,borrarPelicula,modificarPeliculaPorId,aniadirPelicula} from '../js/peticiones.js'
 //obetener el contenedor donde iran la peliculas
 const contenedor = document.getElementById("contenerPeliculas");
 const ventanaModal = document.getElementById("dialogo");
 const formularioModal=document.getElementById("formulario");
 const miToast=document.getElementById("miToast");
 const cuerpoToast= document.getElementById("cuerpoToast")
+const botonAniadir= document.getElementById("aniadirBoton");
+const dialogocrear= document.getElementById("dialogCrearPelicula");
+const btnsubmit= document.getElementById("btnsubmit");
+
+
+llenarPeliculas();
+botonAniadir.addEventListener("click",()=>{dialogocrear.showModal()})
+btnsubmit.addEventListener("click",aniadirPeliculaABase);
+document.getElementById("btnCancelar").addEventListener("click", () => {
+        document.getElementById("dialogCrearPelicula").close();
+    });
+
+async function aniadirPeliculaABase() {
+    try {
+        const formularioCrear=document.getElementById("formCrearPelicula");
+        const nuevPelicula= {
+            titulo: formularioCrear.elements["titulo"].value,
+            genero: formularioCrear.elements["genero"].value,
+            duracion: Number(formularioCrear.elements["duracion"].value),
+            clasificacion_edad: formularioCrear.elements["clasificacion_edad"].value,
+            resumen: formularioCrear.elements["resumen"].value,
+            imagen: formularioCrear.elements["imagen"].value,
+            fecha_estreno: formularioCrear.elements["fecha_estreno"].value,
+            director: formularioCrear.elements["director"].value,
+            activa: formularioCrear.elements["activa"].checked
+        };
+        console.log("Entra")
+        await aniadirPelicula(nuevPelicula);
+        cuerpoToast.innerText="Pelicula añadida con exito a la Base de datos"
+        const instanciToast= bootstrap.Toast.getOrCreateInstance(miToast);
+        instanciToast.show();
+    } catch (error) {
+        cuerpoToast.innerText="Parece que ah ocurrido un Error"
+        const instanciToast= bootstrap.Toast.getOrCreateInstance(miToast);
+        instanciToast.show();
+    }  
+}
+
 
 async function dialogModificador(id){
 
@@ -13,8 +51,7 @@ async function dialogModificador(id){
     formularioModal.elements["titulo"].value=pelicula.titulo
     formularioModal.elements["resumen"].value=pelicula.resumen
     formularioModal.elements["genero"].value=pelicula.genero
-    formularioModal.elements["duracion"].value=pelicula.duracion
-      
+    formularioModal.elements["duracion"].value=pelicula.duracion   
 }
 
 
@@ -48,8 +85,7 @@ ventanaModal.addEventListener("close",()=>{
         cuerpoToast.innerText="Parece que ah ocurrido un Error"
         const instanciToast= bootstrap.Toast.getOrCreateInstance(miToast);
         instanciToast.show();
-    }
-    
+    }  
 });
 
 
@@ -57,7 +93,7 @@ async function llenarPeliculas() {
     const peliculas= await obtenerPeliculas();
     peliculas.forEach(peli => {
         let activo=`${peli.activa}`;
-        if(activo=="true"){
+        
             let identificador= `${peli.id}`;
     
             //crear articulo
@@ -105,15 +141,8 @@ async function llenarPeliculas() {
             btnBorrar
             );
             contenedor.append(article)
-        }
         
     });
-
 }
-llenarPeliculas();
-
-
-
-
 
 
