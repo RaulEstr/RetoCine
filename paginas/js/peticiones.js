@@ -1,5 +1,4 @@
 const API_BASE_URL = "http://127.0.0.1:8000/api";
-//Probar que la funcion de crear funciona en la API
 
 async function peticionGet(ruta) {
   const url = `${API_BASE_URL}/${ruta}`;
@@ -61,13 +60,11 @@ async function peticionPatch(ruta,datos){
                  body: JSON.stringify(datos)
                 });
 
-
   if (!respuesta.ok) {
     throw new Error(`Error HTTP ${respuesta.status} al consultar ${url}`);
   }
 
 }
-
 
 // --- Películas ---
 export async function obtenerPeliculas() {
@@ -77,13 +74,11 @@ export async function obtenerPeliculas() {
 export async function obtenerPeliculaPorId(id) {
   return peticionGet(`peliculas/${id}/`);
 }
- 
 export async function borrarPelicula(id){
     return peticionDelete(`peliculas/${id}/`);
-}
+} 
 
 export async function modificarPeliculaPorId(id,datos){
-  
   return peticionPatch(`peliculas/${id}/`,datos);
 }
 export async function aniadirPelicula(datos) {
@@ -151,6 +146,10 @@ export async function obtenerCompras() {
  
 export async function obtenerCompraPorId(id) {
   return peticionGet(`compras/${id}/`);
+}
+
+export async function borrarCompras(id){
+    return peticionDelete(`compras/${id}/`);
 }
 
 export async function obtenerEntradasCompra(idCompra) {
