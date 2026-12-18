@@ -8,11 +8,57 @@
     <title>Panel de Administracion de Peliculas</title>
 </head>
 <body>
+    
+
     <div class="container-fluid ">
-        <h2 class="text-center border-bottom">Administrar peliculas</h2>
+        <h2 class="text-center border-bottom">Administrar Peliculas Activas</h2>
+        <div id="botones" class="col-12 my-3 d-flex justify-content-center">
+            <button id="aniadirBoton" class="btn btn-info">Añadir Pelicula</button>
+        </div>
         <div class="px-md-4 gap-md-5 row d-flex justify-content-center" id="contenerPeliculas">
         </div>
     </div>
+
+    
+
+    <dialog id="dialogCrearPelicula">
+        <form id="formCrearPelicula" method="dialog">
+            <h2>Crear película</h2>
+
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" name="titulo" required><br>
+
+            <label for="genero">Género</label>
+            <input type="text" id="genero" name="genero" required><br>
+
+            <label for="duracion">Duración (minutos)</label>
+            <input type="number" id="duracion" name="duracion" min="1" required><br>
+
+            <label for="clasificacion_edad">Clasificación por edad</label>
+            <input type="text" id="clasificacion_edad" name="clasificacion_edad" required><br>
+
+            <label for="resumen">Resumen</label>
+            <textarea id="resumen" name="resumen" required></textarea><br>
+
+            <label for="imagen">URL de la imagen</label>
+            <input type="url" id="imagen" name="imagen"><br>
+
+            <label for="fecha_estreno">Fecha de estreno</label>
+            <input type="date" id="fecha_estreno" name="fecha_estreno" required><br>
+
+            <label for="director">Director</label>
+            <input type="text" id="director" name="director" required><br>
+
+            <label for="activa">Activa</label>
+            <input type="checkbox" id="activa" name="activa">
+
+            <div>
+                <button type="button" id="btnCancelar">Cancelar</button>
+                <button type="submit" id="btnsubmit">Crear película</button>
+            </div>
+        </form>
+    </dialog>
+
 
     <dialog id="dialogo">
         <form method="dialog" id="formulario">
@@ -36,6 +82,21 @@
         </form>
     </dialog>
 
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+     <div id="miToast" class="toast align-items-center text-bg-success border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="cuerpoToast">
+          ¡Cambios guardados con éxito!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>   
+
+
+
     <script type="module" src="../js/admin_peliculas.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js" integrity="sha512-e+7khtwPXnlvjbSjbxVllU8uzgqxAQhYZ1II5AyKC8G/IGlMsYo+YaUUea4Dnfv6adjq7+dOMPXFKOPTPfHJAQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
 </body>
 </html>

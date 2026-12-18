@@ -1,4 +1,4 @@
-import {obtenerCompras, obtenerCompraPorId,obtenerUsuarioPorId, obtenerEntradasCompra} from '../js/peticiones.js'; 
+import {obtenerCompras,obtenerEntradasCompra,borrarCompras} from '../js/peticiones.js'; 
 const cuerpo=document.getElementById("cuerpoCompra");
 const tabalEntradas=document.getElementById("entradasComp");
 const cuerpoEntradas=document.getElementById("cuerpoEntradas");
@@ -29,7 +29,6 @@ async function llenarEntradas(idcompra) {
 
         cuerpoEntradas.appendChild(fila);
     });
-
 }
 
 
@@ -67,9 +66,16 @@ async function llenarCompras() {
             boton.setAttribute("aria-controls", "entradasComp");
             boton.addEventListener("click",()=>{llenarEntradas(compra.id)});
 
+            const btnDelete=document.createElement("button");
+            btnDelete.classList.add("btn", "btn-danger");
+            btnDelete.classList.add("mx-3");
+
+            btnDelete.innerText= "Borrar";
+            btnDelete.addEventListener("click",async()=>{await borrarCompras(`${compra.id}`)});
+
             // Añadir botón a su celda
             tdDetalles.appendChild(boton);
-
+            tdDetalles.appendChild(btnDelete)
 
             // Añadir celdas a la fila
             fila.appendChild(tdId);

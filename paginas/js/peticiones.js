@@ -13,6 +13,26 @@ async function peticionGet(ruta) {
  
   return respuesta.json();
 }
+
+async function peticionPost(ruta, datos) {
+  const url = `${API_BASE_URL}/${ruta}`;
+
+  const respuesta = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(datos),
+  });
+
+  if (!respuesta.ok) {
+    throw new Error(`Error HTTP ${respuesta.status} al consultar ${url}`);
+  }
+
+  return respuesta.json();
+}
+
 //el comando de borrado da error 409 conflicto 
 async function peticionDelete(ruta) {
     const url = `${API_BASE_URL}/${ruta}`;
@@ -40,13 +60,11 @@ async function peticionPatch(ruta,datos){
                  body: JSON.stringify(datos)
                 });
 
-
   if (!respuesta.ok) {
     throw new Error(`Error HTTP ${respuesta.status} al consultar ${url}`);
   }
 
 }
-
 
 // --- Películas ---
 export async function obtenerPeliculas() {
@@ -56,14 +74,15 @@ export async function obtenerPeliculas() {
 export async function obtenerPeliculaPorId(id) {
   return peticionGet(`peliculas/${id}/`);
 }
- 
 export async function borrarPelicula(id){
     return peticionDelete(`peliculas/${id}/`);
-}
+} 
 
 export async function modificarPeliculaPorId(id,datos){
-  
   return peticionPatch(`peliculas/${id}/`,datos);
+}
+export async function aniadirPelicula(datos) {
+  return peticionPost(`peliculas/`,datos)
 }
 
 // --- Salas ---
@@ -71,7 +90,7 @@ export async function obtenerSalas() {
   return peticionGet("salas/");
 }
  
-async function obtenerSalaPorId(id) {
+export async function obtenerSalaPorId(id) {
   return peticionGet(`salas/${id}/`);
 }
  
@@ -79,7 +98,7 @@ async function obtenerSalaPorId(id) {
 async function obtenerAsientos() {
   return peticionGet("asientos/");
 }
- /** Por revisar*/
+
 export async function obtenerAsientosPorSesion(idSesion) {
     const respuesta = await fetch(API_BASE_URL+"/asientos/");
     const asientos = await respuesta.json();
@@ -103,7 +122,7 @@ async function obtenerSesionPorId(id) {
 async function modificarSesionPorId(id){
   return peticionPatch(`sesiones/${id}/`)
 }
- /*Por revisar*/ 
+
 export async function obtenerSesionesPorSala(idSala) {
     const respuesta = await fetch(API_BASE_URL+"/sesiones/");
     const sesiones = await respuesta.json();
@@ -129,11 +148,15 @@ export async function obtenerCompraPorId(id) {
   return peticionGet(`compras/${id}/`);
 }
 
-export async function obtenerEntradasCompra(idCompra) {
-const respuesta = await fetch(API_BASE_URL+"/entradas/");
-const entradas = await respuesta.json();
+export async function borrarCompras(id){
+    return peticionDelete(`compras/${id}/`);
+}
 
-return entradas.filter(entrada => entrada.compra === Number(idCompra));
+export async function obtenerEntradasCompra(idCompra) {
+  const respuesta = await fetch(API_BASE_URL+"/entradas/");
+  const entradas = await respuesta.json();
+
+  return entradas.filter(entrada => entrada.compra === Number(idCompra));
 }
  
 // --- Entradas ---
