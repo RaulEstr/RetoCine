@@ -9,17 +9,20 @@ const botonAniadir= document.getElementById("aniadirBoton");
 const dialogocrear= document.getElementById("dialogCrearPelicula");
 const btnsubmit= document.getElementById("btnsubmit");
 
-
+//llenar las peliculas 
 llenarPeliculas();
+//añadir eventos a los botones para que muestren el formulario para añadir y el submit para subir las peliculas
 botonAniadir.addEventListener("click",()=>{dialogocrear.showModal()})
 btnsubmit.addEventListener("click",aniadirPeliculaABase);
 document.getElementById("btnCancelar").addEventListener("click", () => {
         document.getElementById("dialogCrearPelicula").close();
     });
-
+//funcion para añadir peliculas a la API
 async function aniadirPeliculaABase() {
     try {
+        //obtener el formulario
         const formularioCrear=document.getElementById("formCrearPelicula");
+        //crear variable con los datos introducirdos por el admin
         const nuevPelicula= {
             titulo: formularioCrear.elements["titulo"].value,
             genero: formularioCrear.elements["genero"].value,
@@ -31,8 +34,9 @@ async function aniadirPeliculaABase() {
             director: formularioCrear.elements["director"].value,
             activa: formularioCrear.elements["activa"].checked
         };
-        console.log("Entra")
+        //añadir los nuevos datos a la API
         await aniadirPelicula(nuevPelicula);
+        //cambiar el texto del dialog para avisar que la pelicula se ah añadido con exito
         cuerpoToast.innerText="Pelicula añadida con exito a la Base de datos"
         const instanciToast= bootstrap.Toast.getOrCreateInstance(miToast);
         instanciToast.show();
@@ -130,7 +134,7 @@ async function llenarPeliculas() {
             btnModificar.addEventListener("click", ()=>formularioModal.elements["identificador"].value=identificador)
             btnModificar.addEventListener("click",()=>dialogModificador(identificador))
             btnModificar.addEventListener("click",()=>ventanaModal.showModal())
-
+            //Añadir los valores al articulo
             article.append(
             titulo,
             img,
@@ -140,6 +144,7 @@ async function llenarPeliculas() {
             btnModificar,
             btnBorrar
             );
+            //añadir el articulo al contenedor
             contenedor.append(article)
         
     });

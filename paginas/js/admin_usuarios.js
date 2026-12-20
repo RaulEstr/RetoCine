@@ -1,9 +1,11 @@
 import {obtenerUsuarios, obtenerUsuarioPorId} from '../js/peticiones.js'; 
 const cuerpoTabla = document.getElementById("cuerpo");
-
+//funcion para llenar la tabla de susarios
 async function llenarTabla(){
     try {
+        //obtener todos los usuarios
       const usuarios= await obtenerUsuarios();
+      //recorrer todos los usuarios y crear un valor con formato HTML co la informacion de los usuarios
         usuarios.forEach(users => {
             const fila= `
                 <tr>
@@ -15,6 +17,7 @@ async function llenarTabla(){
                     <td>${users.rol}</td>
                 </tr>
             `;
+            //añadirle la variable con la informacion del usuario al contenedor del HTML
             cuerpoTabla.innerHTML+=fila;
         });  
     } catch (error) {
@@ -22,7 +25,7 @@ async function llenarTabla(){
     }
     
 }
-
+//Ejecutar la funcion para que se llene automaticamente
 llenarTabla();
 
 

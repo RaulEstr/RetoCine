@@ -1,12 +1,14 @@
 import {obtenerSesionesPorSala,obtenerAsientosPorSesion,obtenerSalas,obtenerPeliculaPorId} from '../js/peticiones.js'
+//obtener los tags del html
 const cuerSala= document.getElementById("cuerpoSala");
 const cuerSesion= document.getElementById("cuerpoSesiones");
 const cuerAsiento= document.getElementById("cuerpoAsiento");
-
+//funcion para llenar la tabla de los asientos
 async function llenarAsientos(idSala) {
-    
+    //usar la funcion de peticiones para obtener todas la entradas que coincidan con el ID introducido
     const asientos= await obtenerAsientosPorSesion(idSala)
-    console.log(asientos);
+    //console.log(asientos);
+    //crear y añadir elementos para que parezcan en el html
     for (const asiento of asientos) {
         
         const tr = document.createElement("tr");
@@ -25,10 +27,11 @@ async function llenarAsientos(idSala) {
         cuerAsiento.appendChild(tr);
     }
 }
-
+//Funcion para llenar la tabla sesiones
 async function llenarSesion(idSala) {
+    //obtener todas las sesiones que tengasn el mismo id de sala
     const sesiones = await obtenerSesionesPorSala(idSala)
-    
+    //crear elementos y añadirselos a la tabla de sesiones
     for (const sesion of sesiones) {
         const tr = document.createElement("tr");
 
@@ -45,7 +48,7 @@ async function llenarSesion(idSala) {
 
         const td4 = document.createElement("td");
         td4.textContent = `${sesion.precio_base} €`;
-
+        //usar split para acortar la fecha y que solo aparezca YYYY-MM-DD
         const td5 = document.createElement("td");
         td5.textContent = sesion.fecha_hora_inicio
             .replace("T", " ")
@@ -53,7 +56,7 @@ async function llenarSesion(idSala) {
             .slice(0, 16);
 
         const td6 = document.createElement("td");
-
+        //crear un boton, añadirle la funcion para que llene los asiento y parasle los atributos para que abra el colapsable de la tabla
         const button = document.createElement("button");
         button.className = "btn btn-primary btn-sm";
         button.textContent = "Detalles";
@@ -69,11 +72,11 @@ async function llenarSesion(idSala) {
     }
 
 }
-
+//funcion para llenar la sala
 async function llenarSalas() {
-    
+    //obtener todas las salas de la API
     const salas= await obtenerSalas();
-
+    
     salas.forEach(sala => {
 
         const tr = document.createElement("tr");
