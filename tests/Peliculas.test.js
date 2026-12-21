@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {obtenerPeliculaPorId} from '../js/peticiones.js';
+import {obtenerPeliculaPorId} from '../js/peticiones_Admin.js';
 
 describe('Obtener Peliculaa por ID',()=>{
 

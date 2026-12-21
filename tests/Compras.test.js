@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {borrarCompras} from '../js/peticiones.js';
+import {borrarCompras} from '../js/peticiones_Admin.js';
 
 
 describe('Comprobar Que la funcion de borrado se ejecuta correctamente',()=>{
