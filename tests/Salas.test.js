@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {obtenerSalaPorId} from '../js/peticiones.js';
+import {obtenerSalaPorId} from '../js/peticiones_Admin.js';
 
 describe('Obtener Peliculas por ID',()=>{
     it('deberia devolver una sala que coincida con ID pasado como parametro',async()=>{
