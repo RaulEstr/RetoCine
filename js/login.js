@@ -28,7 +28,6 @@ async function actualizarOffCanvas()  {
         let user = await obtenerUsuarioPorId(localStorage.getItem("userId"));
         offcanvasLabel.textContent = user.nombre + " " + user.apellidos;
 
-        // TODO: añadir los enlaces a las paginas
         switch(user.rol) {
             case "ADMIN":
                 let admin = document.createElement("button");
@@ -36,7 +35,7 @@ async function actualizarOffCanvas()  {
                 admin.classList.add("btn-primary");
                 admin.textContent = "ADMINISTRAR CINE";
 
-                admin.addEventListener("click", ()=> {
+                admin.addEventListener("click", () => {
                     window.location.href = "paginas/admin/Despliegue_Admin.html";
                 });
 
@@ -47,6 +46,11 @@ async function actualizarOffCanvas()  {
                 hacerseVip.classList.add("btn");
                 hacerseVip.classList.add("btn-primary");
                 hacerseVip.textContent = "HACERSE VIP";
+
+                hacerseVip.addEventListener("click", () => {
+                    window.location.href = "paginas/cliente/vip.html";
+                })
+
                 offcanvas.appendChild(hacerseVip);
                 break;
             case "VIP":
@@ -54,6 +58,11 @@ async function actualizarOffCanvas()  {
                 verPromos.classList.add("btn");
                 verPromos.classList.add("btn-primary");
                 verPromos.textContent = "VER PROMOCIONES";
+
+                verPromos.addEventListener("click", () => {
+                    window.location.href = "paginas/cliente/promos.html";
+                })
+
                 offcanvas.appendChild(verPromos);
                 break;
         }
@@ -87,6 +96,7 @@ async function actualizarOffCanvas()  {
 // Funcion que cierra la sesion
 function cerrarSesion() {
     localStorage.setItem("isLogged", "false");
+    localStorage.removeItem("userId");
     actualizarOffCanvas();
 }
 

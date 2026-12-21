@@ -195,3 +195,14 @@ header.bg-primary {
   --bs-btn-active-border-color: var(--brand-primary-active);
 }
 
+/* IMAGENES */
+
+.imagen-cartelera {
+  max-width:150px; 
+  width:100%
+}
+
+.imagen-click {
+  cursor: pointer;
+}
+

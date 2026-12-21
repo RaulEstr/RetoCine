@@ -1,10 +1,6 @@
 // Importo las funciones que voy a utilizar 
 import { obtenerPeliculasConSesiones } from "./peticiones.js";
 
-// TODO: la imagen, que todavia esta con el placeholder
-// TODO: hacer que los filtros sean dependientes del dia
-// TODO: añadir el evento al boton que redirija a la pagina de reserva
-
 // Referencias a los elementos de la página
 let contenedor = document.getElementById("contenedor");
 let contenedorPeliculas = document.getElementById("peliculas");
@@ -264,9 +260,9 @@ async function dibujarPeliculas() {
 
         let img = document.createElement("img");
         img.classList.add("img-thumbnail");
-        img.setAttribute("style", "max-width:150px; width:100%");
-        // img.setAttribute("src", pelicula.imagen);
-        img.setAttribute("src", "./imgs/placeholder.png")
+        img.classList.add("imagen-cartelera")
+        img.setAttribute("src", pelicula.imagen);
+        // img.setAttribute("src", "./imgs/placeholder.png")
         img.setAttribute("alt", pelicula.titulo);
 
         let divTituloDescripcion = document.createElement("div");
@@ -334,7 +330,7 @@ async function dibujarPeliculas() {
             divSesis.classList.add("row-cols-md-6");
 
             // Recorro el array de sesiones del idioma y por cada uno creo un boton con la hora
-            // TODO: añadir el evento al boton que redirija a la pagina de reserva
+            
             for(let sesion of sesiones) {
                 let divSesi = document.createElement("div");
                 divSesi.classList.add("col");
@@ -342,6 +338,15 @@ async function dibujarPeliculas() {
                 let boton = document.createElement("button");
                 boton.classList.add("btn");
                 boton.classList.add("btn-primary");
+
+                boton.addEventListener("click", () => {
+                    localStorage.setItem("idpelicula", sesion.pelicula);
+                    localStorage.setItem("idsesion", sesion.id);
+                    
+                    // TODO: añadir el evento al boton que redirija a la pagina de reserva
+                    window.location.href = "";
+                })
+
                 let fechaHora = new Date(sesion.fecha_hora_inicio);
                 let hora = fechaHora.getHours().toString();
                 let minutos = fechaHora.getMinutes().toString();
@@ -363,8 +368,6 @@ async function dibujarPeliculas() {
             divSesionesIdioma.appendChild(divIdi);
             divIdi.appendChild(divIdioma);
             divIdi.appendChild(divSeparador);
-            // divSesionesIdioma.appendChild(divIdioma);
-            // divSesionesIdioma.appendChild(divSeparador);
             divSesionesIdioma.append(divSesis);
             divSesiones.appendChild(divSesionesIdioma);
         };
