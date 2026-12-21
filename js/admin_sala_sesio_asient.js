@@ -1,4 +1,4 @@
-import {obtenerSesionesPorSala,obtenerAsientosPorSesion,obtenerSalas,obtenerPeliculaPorId} from '../js/peticiones.js'
+import {obtenerSesionesPorSala,obtenerAsientosPorSesion,obtenerSalas,obtenerPeliculaPorId} from '../js/peticiones_Admin.js'
 //obtener los tags del html
 const cuerSala= document.getElementById("cuerpoSala");
 const cuerSesion= document.getElementById("cuerpoSesiones");

@@ -1,4 +1,4 @@
-import {obtenerCompras,obtenerEntradasCompra,borrarCompras} from '../js/peticiones.js'; 
+import {obtenerCompras,obtenerEntradasCompra,borrarCompras} from '../js/peticiones_Admin.js'; 
 const cuerpo=document.getElementById("cuerpoCompra");
 const tabalEntradas=document.getElementById("entradasComp");
 const cuerpoEntradas=document.getElementById("cuerpoEntradas");

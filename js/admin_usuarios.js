@@ -1,4 +1,4 @@
-import {obtenerUsuarios, obtenerUsuarioPorId} from '../js/peticiones.js'; 
+import {obtenerUsuarios, obtenerUsuarioPorId} from '../js/peticiones_Admin.js'; 
 const cuerpoTabla = document.getElementById("cuerpo");
 //funcion para llenar la tabla de susarios
 async function llenarTabla(){

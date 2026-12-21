@@ -1,4 +1,4 @@
-import {obtenerPeliculas,obtenerPeliculaPorId,borrarPelicula,modificarPeliculaPorId,aniadirPelicula} from '../js/peticiones.js'
+import {obtenerPeliculas,obtenerPeliculaPorId,borrarPelicula,modificarPeliculaPorId,aniadirPelicula} from '../js/peticiones_Admin.js'
 //obetener el contenedor donde iran la peliculas
 const contenedor = document.getElementById("contenerPeliculas");
 const ventanaModal = document.getElementById("dialogo");
