@@ -1,17 +1,21 @@
-import {describe,it,expect} from 'vitest';
+import {describe,it,expect,vi} from 'vitest';
 import {borrarCompras} from '../js/peticiones_Admin.js';
 
 
 describe('Comprobar Que la funcion de borrado se ejecuta correctamente',()=>{
     it('Deberia realizar el borrado corractamente y devolver true',async()=>{
-        const compraId="8"
-        const borrarCompras=vi.fn().mockResolveValue(true);
-        const resultado=await borrarCompras(compraId)
+        fetch.mockResolvedValueOnce(
+            new Response(null, { status: 204 })
+        ) 
+        const resultado=await borrarCompras(8)
 
-        expect(resultado).toBeTruthy();
-        expect(borrarCompras).toHaveBeenCalled();
-        expect(borrarCompras).toHaveBeenCalledWith(compraId);
-        expect(borrarCompras).toHaveBeenCalledTimes(1);
+        expect(resultado).toBe(true);
+        expect(fetch).toHaveBeenCalledTimes(1);
+        expect(fetch).toHaveBeenCalledWith(
+            expect.stringMatching(/\/api\/compras\/8\/$/),
+            {
+                method: 'DELETE'
+            });
     });
 });
 
