@@ -13,6 +13,7 @@ let filtroDuracionSel = document.getElementById("filtro-duracion-sel");
 let filtroDuracionMin = document.getElementById("filtro-duracion-min");
 let filtroDuracionMax = document.getElementById("filtro-duracion-max");
 let imagenesPubli = [document.getElementById("imgPubli1"), document.getElementById("imgPubli2")];
+let toastAviso = document.getElementById("toast-aviso");
 
 // Datos de los filtros a coger
 let duracionMin = Number.MAX_VALUE;
@@ -32,7 +33,6 @@ let peliculasMostrar = [];
 // Cojo las peliculas de la API, controlando que se conecte
 let peliculas = [];
 let errorAPI = false;
-
 try {
     peliculas = await obtenerPeliculasConSesiones();
 } catch (error) {
@@ -40,7 +40,7 @@ try {
     errorAPI = true;
 }
 
-// Funcion que carga los filtros
+// Funcion que carga los filtros de la pagina
 function cargarFiltros() {
     if (errorAPI) {
         return;
@@ -70,7 +70,7 @@ function cargarFiltros() {
     duracionSeleccionada = duracionMax;
     filtroDuracionSel.textContent = duracionSeleccionada;
 
-    // Guardo las fechas en un array y las ordeno
+    // Guardo las fechas en un array para poder ordenarlas
     arrFechas = Array.from(fechas);
     arrFechas.sort((a, b) => {
     let [diaA, mesA, anioA] = a.split("/").map(Number);
@@ -79,7 +79,11 @@ function cargarFiltros() {
     return new Date(anioA, mesA - 1, diaA) -
            new Date(anioB, mesB - 1, diaB);
     });
-    filtroFecha.textContent = arrFechas[iFecha] ?? "";
+    if (arrFechas.length > 0) {
+        filtroFecha.textContent = arrFechas[iFecha];
+    } else {
+        filtroFecha.textContent = "";
+    }
     fechaAnterior.disabled = true;
     fechaSiguiente.disabled = arrFechas.length <= 1;
 
@@ -246,7 +250,7 @@ function dibujarPeliculas() {
         divDatos.appendChild(divTituloDescripcion);
 
         let divDatosExtra = document.createElement("div");
-        divDatosExtra.classList.add("row");
+        divDatosExtra.classList.add("mt-2");
 
         let divExtra = document.createElement("div");
         divExtra.classList.add("blockquote-footer");
@@ -299,7 +303,7 @@ function dibujarPeliculas() {
                 return new Date(a.fecha_hora_inicio) - new Date(b.fecha_hora_inicio);
             });
             let divSesionesIdioma = document.createElement("div");
-            divSesionesIdioma.classList.add("row");
+            divSesionesIdioma.classList.add("mt-2");
 
             let divIdi = document.createElement("div");
             divIdi.classList.add("d-flex");
@@ -319,7 +323,6 @@ function dibujarPeliculas() {
             divSesis.classList.add("g-2");
 
             // Recorro el array de sesiones del idioma y por cada uno creo un boton con la hora
-            
             for(let sesion of sesiones) {
                 let divSesi = document.createElement("div");
                 divSesi.classList.add("col");
@@ -328,6 +331,7 @@ function dibujarPeliculas() {
                 boton.classList.add("btn");
                 boton.classList.add("btn-primary");
 
+                // Evento del boton, redirige a la pagina para elegir las entradas
                 boton.addEventListener("click", () => {
                     localStorage.setItem("idpelicula", pelicula.id);
                     localStorage.setItem("idsesion", sesion.id);
@@ -356,7 +360,7 @@ function dibujarPeliculas() {
             divSesionesIdioma.appendChild(divIdi);
             divIdi.appendChild(divIdioma);
             divIdi.appendChild(divSeparador);
-            divSesionesIdioma.append(divSesis);
+            divSesionesIdioma.appendChild(divSesis);
             divSesiones.appendChild(divSesionesIdioma);
         };
 
@@ -367,6 +371,7 @@ function dibujarPeliculas() {
     }
 }
 
+// Funcion que deshabilita los filtros en caso de que no se conecte a la api
 function deshabilitarFiltros() {
     let filtros = document.querySelectorAll(
         "#filtro-anterior, " +
@@ -380,8 +385,6 @@ function deshabilitarFiltros() {
         filtro.disabled = true;
     });
 }
-
-// EVENTOS DE FILTROS
 
 // Función para cambiar de fecha
 function cambiarFecha(direccion) {
@@ -405,28 +408,25 @@ function cambiarFecha(direccion) {
     else {
         fechaSiguiente.disabled = false;
     }
-    // fechaAnterior.disabled = iFecha === 0;
-    // fechaSiguiente.disabled = iFecha === arrFechas.length - 1;
 
     cargarPeliculas();
 }
 
-// Fecha anterior y siguiente
+// Eventos de los filtros de las flechas de la fecha
 fechaAnterior.addEventListener("click", () =>  {
     cambiarFecha(-1)
 });
-
 fechaSiguiente.addEventListener("click", () => {
     cambiarFecha(1)
 });
 
-// GÉNERO
+// Evento del select del genero
 filtroGenero.addEventListener("change", () => {
     generoSeleccinado = filtroGenero.value;
     cargarPeliculas();
 });
 
-// IDIOMAS
+// Eventos de los checks de los idioams
 filtroIdiomas.addEventListener("change", (event) => {
     if (event.target.type == "checkbox") {
         if (event.target.checked) {
@@ -444,19 +444,18 @@ filtroIdiomas.addEventListener("change", (event) => {
     }
 });
 
-// DURACIÓN
+// Eventos del range de duracion, hay dos, uno que cambia el valor a tiempo real mientras arrastra y otro que aplica el filtro cuando suelta el raton
 filtroDuracion.addEventListener("input", () => {
     duracionSeleccionada = Number(filtroDuracion.value);
     filtroDuracionSel.textContent = duracionSeleccionada;
 });
-
 filtroDuracion.addEventListener("change", () => {
     duracionSeleccionada = Number(filtroDuracion.value);
     filtroDuracionSel.textContent = duracionSeleccionada;
     cargarPeliculas();
 });
 
-// Evento al hacer click en la imagen
+// Evento al hacer click en la imagen promocional
 imagenesPubli.forEach(imagen => {
     imagen.addEventListener("click", async () => {
         if (localStorage.getItem("isLogged") == "true") {
@@ -471,7 +470,8 @@ imagenesPubli.forEach(imagen => {
                 console.error("Error al comprobar el usuario:", error);
             }
         } else {
-            alert("Inicia sesión para acceder a las ventajas VIP.");
+            let toast = bootstrap.Toast.getOrCreateInstance(toastAviso);
+            toast.show();
         }
     });
 });
