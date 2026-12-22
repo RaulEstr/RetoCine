@@ -14,6 +14,24 @@ async function peticionGet(ruta) {
     return respuesta.json();
 }
 
+async function peticionPatch(ruta, datos) {
+    const url = `${API_BASE_URL}/${ruta}`;
+    const respuesta = await fetch(url, {
+        method: "PATCH",
+        headers: {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(datos),
+    });
+
+    if (!respuesta.ok) {
+        throw new Error(`Error HTTP ${respuesta.status} al consultar ${url}`);
+    }
+
+    return respuesta.json();
+}
+
 // --- Películas ---
 export async function obtenerPeliculas() {
   return peticionGet("peliculas/");
@@ -57,6 +75,10 @@ export async function obtenerUsuarios() {
  
 export async function obtenerUsuarioPorId(id) {
   return peticionGet(`usuarios/${id}/`);
+}
+
+export async function actualizarUsuarioPorId(id, datos) {
+  return peticionPatch(`usuarios/${id}/`, datos);
 }
  
 // --- Compras ---

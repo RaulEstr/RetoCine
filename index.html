@@ -40,87 +40,55 @@
                     <i class="bi bi-filter"></i>
                 </button>
             </div>
-            <div class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="filtrosOffcanvas" aria-labelledby="filtrosOffcanvasLabel">
-                <div class="offcanvas-header">
-                    <h5 class="offcanvas-title" id="filtrosOffcanvasLabel">
-                        Filtros
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+            <div class="col-md-3">
+                <div class="offcanvas-md offcanvas-start" tabindex="-1" id="filtrosOffcanvas" aria-labelledby="filtrosOffcanvasLabel">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title" id="filtrosOffcanvasLabel">
+                            Filtros
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#filtrosOffcanvas" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <form class="w-100">
+                            <fieldset>
+                                <legend>Fecha</legend>
+                                <div class="d-flex align-items-center">
+                                    <button class="btn btn-primary" type="button" id="filtro-anterior" disabled>
+                                        <i class="bi bi-chevron-left"></i>
+                                    </button>
+                                    <p class="flex-fill text-center mb-0" id="filtro-fecha"></p>
+                                    <button class="btn btn-primary" type="button" id="filtro-siguiente">
+                                        <i class="bi bi-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <legend>Género</legend>
+                                <select class="form-select" id="filtro-generos">
+                                </select>
+                            </fieldset>
+                            <fieldset>
+                                <legend>Idiomas</legend>
+                                <div id="filtro-idiomas">
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <legend>Duración máxima</legend>
+                                <input class="form-range" type="range" min="90" max="230" step="1" value="230" id="filtro-duracion">
+                                <div class="d-flex">
+                                    <p class="text-start">|</p>
+                                    <p class="flex-fill"></p>
+                                    <p class="text-end">|</p>
+                                </div>
+                                <div class="d-flex">
+                                    <p class="text-start"><span id="filtro-duracion-min"></span>min</p>
+                                    <p class="flex-fill text-center"><span id="filtro-duracion-sel"></span>min</p>
+                                    <p class="text-end"><span id="filtro-duracion-max"></span>min</p>
+                                </div>
+                            </fieldset>
+                        </form>
+                    </div>
                 </div>
-                <div class="offcanvas-body">
-                    <form>
-                        <fieldset>
-                            <legend>Fecha</legend>
-                            <div class="d-flex">
-                                <button class="btn btn-primary" type="button" id="filtro-anterior-mobile" disabled>
-                                    <i class="bi bi-chevron-left"></i>
-                                </button>
-                                <p class="flex-fill text-center" id="filtro-fecha-mobile"></p>
-                                <button class="btn btn-primary" type="button" id="filtro-siguiente-mobile"><i class="bi bi-chevron-right"></i></button>
-                            </div>
-                        </fieldset>
-                        <fieldset>
-                            <legend>Género</legend>
-                            <select class="form-select" id="filtro-generos-mobile">
-                            </select>
-                        </fieldset>
-                        <fieldset>
-                            <legend>Idiomas</legend>
-                            <div id="filtro-idiomas-mobile">
-                            </div>
-                        </fieldset>
-                        <fieldset>
-                            <legend>Duración máxima</legend>
-                            <input class="form-range" type="range" min="90" max="230" step="1" value="230" id="filtro-duracion-mobile">
-                            <div class="d-flex">
-                                <p class="text-start">|</p>
-                                <p class="flex-fill"></p>
-                                <p class="text-end">|</p>
-                            </div>
-                            <div class="d-flex">
-                                <p class="text-start"><span id="filtro-duracion-min-mobile"></span>min</p>
-                                <p class="flex-fill text-center"> <span id="filtro-duracion-sel-mobile"></span>min</p>
-                                <p class="text-end"><span id="filtro-duracion-max-mobile"></span>min</p>
-                            </div>
-                        </fieldset>
-                    </form>
-                </div>
-            </div>
-            <div class="col-md-3 d-none d-md-block">
-                <form>
-                    <fieldset>
-                        <legend>Fecha</legend>
-                        <div class="d-flex">
-                            <button class="btn btn-primary" type="button" id="filtro-anterior" disabled><i class="bi bi-chevron-left"></i></button>
-                            <p class="flex-fill text-center" id="filtro-fecha"></p>
-                            <button class="btn btn-primary" type="button" id="filtro-siguiente"><i class="bi bi-chevron-right"></i></button>
-                        </div>
-                    </fieldset>
-                    <fieldset>
-                        <legend>Género</legend>
-                        <select class="form-select" id="filtro-generos">
-                        </select>
-                    </fieldset>
-                    <fieldset>
-                        <legend>Idiomas</legend>
-                        <div id="filtro-idiomas"> 
-                        </div>
-                    </fieldset>
-                    <fieldset>
-                        <legend>Duración máxima</legend>
-                        <input class="form-range" type="range" min="90" max="230" step="1" value="230" id="filtro-duracion">
-                        <div class="d-flex">
-                            <p class="text-start">|</p>
-                            <p class="flex-fill"></p>
-                            <p class="text-end">|</p>
-                        </div>  
-                        <div class="d-flex">
-                            <p class="text-start"><span id="filtro-duracion-min"></span>min</p>
-                            <p class="flex-fill text-center"><span id="filtro-duracion-sel"></span>min</p>
-                            <p class="text-end" ><span id="filtro-duracion-max"></span>min</p>
-                        </div>                       
-                    </fieldset>
-                </form>
             </div>
             <div class="col-md-9 col-12">
                 <div id="peliculas"></div>

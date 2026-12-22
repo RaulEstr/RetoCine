@@ -54,7 +54,7 @@ async function actualizarOffCanvas()  {
                 offcanvas.appendChild(hacerseVip);
                 break;
             case "VIP":
-                let verPromos = document.createElement("verPromos");
+                let verPromos = document.createElement("button");
                 verPromos.classList.add("btn");
                 verPromos.classList.add("btn-primary");
                 verPromos.textContent = "VER PROMOCIONES";
