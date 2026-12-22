@@ -1,25 +1,74 @@
 # This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
 # For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
 
-name: Tests
+name: Tests y Despliegue en GitHub Pages
 
 on:
+  # Ejecuta tests en las Pull Requests hacia main (sin desplegar)
   pull_request:
     branches: [ "main" ]
+  # Al hacer push/merge a main: ejecuta tests y, si pasan, despliega
+  push:
+    branches: [ "main" ]
+  # Permite lanzarlo manualmente desde la pestaña Actions
+  workflow_dispatch:
+
+# Permisos necesarios para publicar en GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Evita que dos despliegues se pisen entre sí
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
   vitest:
     name: Ejecutar tests Vitest
-    if: github.head_ref == 'develop'
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Configurar Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: 22
-        cache: 'npm'
-    - run: npm ci
-    - run: npx vitest run tests
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
 
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar tests
+        run: npm test
+
+  deploy:
+    name: Desplegar en GitHub Pages
+    # Solo se ejecuta si el job 'vitest' termina con éxito
+    needs: vitest
+    # Solo despliega al hacer push/merge en main (o ejecución manual), no en PRs
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Descargar repositorio limpio (sin node_modules)
+        uses: actions/checkout@v4
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir artefacto estático
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
