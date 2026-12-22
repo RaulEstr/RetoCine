@@ -21,11 +21,11 @@
                     <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
                 </div>
                 <div class="offcanvas-body" id="offcanvas-panel">
-                    <form>
+                    <form id="form-login" novalidate>
                         <input class="form-control m-1 flex-fill" type="email" id="email" placeholder="Email..." aria-label="Email">
                         <input class="form-control m-1 flex-fill" type="password" id="password" placeholder="Contraseña..." aria-label="Contraseña">
                         <div class="d-flex">
-                            <button class="btn btn-primary m-1 flex-fill" type="button" id="btn-login">INICIAR SESIÓN</button>
+                            <button class="btn btn-primary m-1 flex-fill" type="submit" id="btn-login">INICIAR SESIÓN</button>
                             <button class="btn btn-primary m-1 flex-fill" type="button" id="btn-registro">REGISTRARSE</button>
                         </div>
                     </form>
@@ -103,6 +103,14 @@
             <div class="d-flex">
                 <div class="toast-body">
                     <i class="bi bi-exclamation-circle me-2"></i>Inicia sesión para acceder a las ventajas VIP.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+            </div>
+        </div>
+        <div id="toast-login" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="bi bi-exclamation-circle me-2"></i><span id="toast-login-texto"></span>
                 </div>
                 <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
             </div>
