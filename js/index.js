@@ -1,8 +1,7 @@
 // Importo las funciones que voy a utilizar 
-import { obtenerPeliculasConSesiones } from "./peticiones.js";
+import { obtenerPeliculasConSesiones, obtenerUsuarioPorId } from "./peticiones.js";
 
 // Referencias a los elementos de la página
-let contenedor = document.getElementById("contenedor");
 let contenedorPeliculas = document.getElementById("peliculas");
 let filtroFecha = document.getElementById("filtro-fecha");
 let fechaAnterior = document.getElementById("filtro-anterior");
@@ -13,6 +12,7 @@ let filtroDuracion = document.getElementById("filtro-duracion");
 let filtroDuracionSel = document.getElementById("filtro-duracion-sel");
 let filtroDuracionMin = document.getElementById("filtro-duracion-min");
 let filtroDuracionMax = document.getElementById("filtro-duracion-max");
+let imagenesPubli = [document.getElementById("imgPubli1"), document.getElementById("imgPubli2")];
 
 // Datos de los filtros a coger
 let duracionMin = Number.MAX_VALUE;
@@ -255,16 +255,26 @@ async function dibujarPeliculas() {
         let map = new Map();
 
         pelicula.sesiones.forEach(sesion => {
-            if(!map.has(sesion.idioma)) {
-                map.set(sesion.idioma, []);
-            }
+            if(idiomasSeleccionados.indexOf(sesion.idioma) > -1) {
+                let fechaHora = new Date(sesion.fecha_hora_inicio);
+                let fecha = fechaHora.getDate() + "/" + (fechaHora.getMonth() + 1) + "/" + fechaHora.getFullYear();
 
-            map.get(sesion.idioma).push(sesion);
+                if(fecha == filtroFecha.textContent) {
+                    if(!map.has(sesion.idioma)) {
+                        map.set(sesion.idioma, []);
+                    }
+
+                    map.get(sesion.idioma).push(sesion);
+                }
+            }
         });
 
         let divSesiones = document.createElement("div");
         // Recorro el mapa por cada idioma
         for(let [idioma, sesiones] of map) {
+            sesiones.sort((a, b) => {
+                return new Date(a.fecha_hora_inicio) - new Date(b.fecha_hora_inicio);
+            });
             let divSesionesIdioma = document.createElement("div");
             divSesionesIdioma.classList.add("row");
 
@@ -296,12 +306,11 @@ async function dibujarPeliculas() {
                 boton.classList.add("btn-primary");
 
                 boton.addEventListener("click", () => {
-                    localStorage.setItem("idpelicula", sesion.pelicula);
+                    localStorage.setItem("idpelicula", pelicula.id);
                     localStorage.setItem("idsesion", sesion.id);
-                    
-                    // TODO: añadir el evento al boton que redirija a la pagina de reserva
-                    window.location.href = "";
-                })
+
+                    window.location.href = "paginas/cliente/elegirEntradas.html";
+                });
 
                 let fechaHora = new Date(sesion.fecha_hora_inicio);
                 let hora = fechaHora.getHours().toString();
@@ -422,6 +431,26 @@ filtroDuracion.addEventListener("change", () => {
     duracionSeleccionada = Number(filtroDuracion.value);
     filtroDuracionSel.textContent = duracionSeleccionada;
     cargarPeliculas();
+});
+
+// Evento al hacer click en la imagen
+imagenesPubli.forEach(imagen => {
+    imagen.addEventListener("click", async () => {
+        if (localStorage.getItem("isLogged") == "true") {
+            try {
+                let user = await obtenerUsuarioPorId(localStorage.getItem("userId"));
+                if (user.rol == "CLIENTE") {
+                    window.location.href = "paginas/cliente/vip.html";
+                } else if (user.rol == "VIP" || user.rol == "ADMIN") {
+                    window.location.href = "paginas/cliente/promos.html";
+                }
+            } catch (error) {
+                console.error("Error al comprobar el usuario:", error);
+            }
+        } else {
+            alert("Inicia sesión para acceder a las ventajas VIP.");
+        }
+    });
 });
 
 if (errorAPI) {
