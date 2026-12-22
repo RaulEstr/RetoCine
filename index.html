@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,20 +9,20 @@
     <link href="css/custom.css" rel="stylesheet">
 </head>
 <body>
-    <div class="container-fluid vh-100" id="contenedor">
+    <div class="container-fluid min-vh-100" id="contenedor">
         <div>
-            <a class="text-decoration-none btn btn-primary text-center m-1" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample"><i class="bi bi-person-circle"></i></a>
+            <a class="text-decoration-none btn btn-primary text-center m-1" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample" aria-label="Abrir panel de usuario"><i class="bi bi-person-circle"></i></a>
             <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasLabel">
                 <div class="offcanvas-header">
                     <h5 class="offcanvas-title" id="offcanvasLabel">Login</h5>
-                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
                 </div>
                 <div class="offcanvas-body" id="offcanvas-panel">
                     <form>
                         <input class="form-control m-1 flex-fill" type="email" id="email" placeholder="Email...">
                         <input class="form-control m-1 flex-fill" type="password" id="password" placeholder="Contraseña...">
                         <div class="d-flex">
-                            <button class="btn btn-primary m-1 flex-fill" type="button" id="btn-login">INICAR SESION</button>
+                            <button class="btn btn-primary m-1 flex-fill" type="button" id="btn-login">INICIAR SESIÓN</button>
                             <button class="btn btn-primary m-1 flex-fill" type="button" id="btn-registro">REGISTRARSE</button>
                         </div>
                     </form>
@@ -31,12 +31,12 @@
         </div>
         <div class="row">
             <!-- Imagenes hechas con Gemini Neon -->
-            <div class="d-none d-lg-block col-12 imagen-click"><img class="img-thumbnail" src="imgs/publi-vip.webp" alt="publi-vip" id="imgPubli1"></div>
-            <div class="d-block d-lg-none col-12 imagen-click"><img class="img-thumbnail" src="imgs/publi-vip-movil.webp" alt="publi-vip" id="imgPubli2"></div>
+            <div class="d-none d-lg-block col-12 imagen-click"><img class="img-thumbnail" src="imgs/publi-vip.webp" alt="Promoción VIP" id="imgPubli1"></div>
+            <div class="d-block d-lg-none col-12 imagen-click"><img class="img-thumbnail" src="imgs/publi-vip-movil.webp" alt="Promoción VIP" id="imgPubli2"></div>
         </div>
         <div class="row">
             <div class="col-12 d-md-none mb-3">
-                <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#filtrosOffcanvas" aria-controls="filtrosOffcanvas">
+                <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#filtrosOffcanvas" aria-controls="filtrosOffcanvas" aria-label="Abrir filtros">
                     <i class="bi bi-filter"></i>
                 </button>
             </div>
@@ -53,11 +53,11 @@
                             <fieldset>
                                 <legend>Fecha</legend>
                                 <div class="d-flex align-items-center">
-                                    <button class="btn btn-primary" type="button" id="filtro-anterior" disabled>
+                                    <button class="btn btn-primary" type="button" id="filtro-anterior" aria-label="Fecha anterior" disabled>
                                         <i class="bi bi-chevron-left"></i>
                                     </button>
                                     <p class="flex-fill text-center mb-0" id="filtro-fecha"></p>
-                                    <button class="btn btn-primary" type="button" id="filtro-siguiente">
+                                    <button class="btn btn-primary" type="button" id="filtro-siguiente" aria-label="Fecha siguiente">
                                         <i class="bi bi-chevron-right"></i>
                                     </button>
                                 </div>

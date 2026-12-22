@@ -41,7 +41,7 @@ try {
 }
 
 // Funcion que carga los filtros
-async function cargarFiltros() {
+function cargarFiltros() {
     if (errorAPI) {
         return;
     }
@@ -80,8 +80,8 @@ async function cargarFiltros() {
            new Date(anioB, mesB - 1, diaB);
     });
     filtroFecha.textContent = arrFechas[iFecha] ?? "";
-    fechaAnterior.disabled = iFecha === 0;
-    fechaSiguiente.disabled = arrFechas.length <= 1 || iFecha === arrFechas.length - 1;
+    fechaAnterior.disabled = true;
+    fechaSiguiente.disabled = arrFechas.length <= 1;
 
     // Creo las opciones de género
     filtroGenero.innerHTML = "";
@@ -104,6 +104,9 @@ async function cargarFiltros() {
     idiomasSeleccionados = Array.from(idiomas);
 
     idiomas.forEach(idioma => {
+        let divCheck = document.createElement("div");
+        divCheck.classList.add("form-check");
+
         let input = document.createElement("input");
         input.classList.add("form-check-input");
         input.type = "checkbox";
@@ -116,9 +119,9 @@ async function cargarFiltros() {
         label.htmlFor = input.id;
         label.textContent = idioma;
 
-        filtroIdiomas.appendChild(input);
-        filtroIdiomas.appendChild(label);
-        filtroIdiomas.appendChild(document.createElement("br"));
+        divCheck.appendChild(input);
+        divCheck.appendChild(label);
+        filtroIdiomas.appendChild(divCheck);
     });
 
     filtroDuracion.min = duracionMin;
@@ -129,7 +132,7 @@ async function cargarFiltros() {
 }
 
 // Funcion mete en el array de peliculas a mostrar las peliculas que cumplan con los filtros
-async function cargarPeliculas() {
+function cargarPeliculas() {
     // Vacio el array de peliculas a mostrar
     peliculasMostrar = [];
 
@@ -171,7 +174,7 @@ async function cargarPeliculas() {
     dibujarPeliculas();
 }
 
-async function dibujarPeliculas() {
+function dibujarPeliculas() {
     // Vacio el contenedor de peliculas
     contenedorPeliculas.innerHTML = "";
 
@@ -186,7 +189,7 @@ async function dibujarPeliculas() {
         mensaje.innerHTML = `
             <h4 class="alert-heading">Ha ocurrido un error</h4>
             <p>No se ha podido conectar con el servidor.</p>
-            <p>Reccarga la página o inténtalo de nuevo más tarde.</p>`;
+            <p>Recarga la página o inténtalo de nuevo más tarde.</p>`;
 
         contenedorPeliculas.appendChild(mensaje);
         deshabilitarFiltros();
@@ -195,7 +198,7 @@ async function dibujarPeliculas() {
 
     if(peliculasMostrar.length == 0) {
         let h2 = document.createElement("h2");
-        h2.textContent = "No hay peliculas con estos filtros";
+        h2.textContent = "No hay películas con estos filtros";
         contenedorPeliculas.appendChild(h2);
     }
 
@@ -227,11 +230,11 @@ async function dibujarPeliculas() {
         divTituloDescripcion.classList.add("col-lg-10");
 
         let divTitulo = document.createElement("div");
-        divTitulo.classList.add("row");
-        divTitulo.innerHTML = "<h2>"+pelicula.titulo+"</h2>";
+        let h2Titulo = document.createElement("h2");
+        h2Titulo.textContent = pelicula.titulo;
+        divTitulo.appendChild(h2Titulo);
 
         let divDescripcion = document.createElement("div");
-        divDescripcion.classList.add("row");
         divDescripcion.textContent = pelicula.resumen;
     
         divImg.appendChild(img);
@@ -247,7 +250,27 @@ async function dibujarPeliculas() {
 
         let divExtra = document.createElement("div");
         divExtra.classList.add("blockquote-footer");
-        divExtra.innerHTML = "Duracion: " + pelicula.duracion + " <div class=\"vr\"></div> Genero: " + pelicula.genero + " <div class=\"vr\"></div> Edad: " + pelicula.clasificacion_edad;
+
+        let spanDuracion = document.createElement("span");
+        spanDuracion.textContent = "Duración: " + pelicula.duracion + " min ";
+
+        let vr1 = document.createElement("div");
+        vr1.classList.add("vr");
+
+        let spanGenero = document.createElement("span");
+        spanGenero.textContent = " Género: " + pelicula.genero + " ";
+
+        let vr2 = document.createElement("div");
+        vr2.classList.add("vr");
+
+        let spanEdad = document.createElement("span");
+        spanEdad.textContent = " Edad: " + pelicula.clasificacion_edad;
+
+        divExtra.appendChild(spanDuracion);
+        divExtra.appendChild(vr1);
+        divExtra.appendChild(spanGenero);
+        divExtra.appendChild(vr2);
+        divExtra.appendChild(spanEdad);
 
         divDatosExtra.appendChild(divExtra);
 
@@ -282,7 +305,6 @@ async function dibujarPeliculas() {
             divIdi.classList.add("d-flex");
 
             let divIdioma = document.createElement("div");
-            divIdioma.classList.add("flex-start");
             divIdioma.classList.add("m-1");
             divIdioma.textContent = idioma;
 
@@ -294,6 +316,7 @@ async function dibujarPeliculas() {
             divSesis.classList.add("row");
             divSesis.classList.add("row-cols-3");
             divSesis.classList.add("row-cols-md-6");
+            divSesis.classList.add("g-2");
 
             // Recorro el array de sesiones del idioma y por cada uno creo un boton con la hora
             
