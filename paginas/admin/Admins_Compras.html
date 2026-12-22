@@ -9,7 +9,21 @@
     <title>Consultar Compras y Entradas</title>
 </head>
 <body>
-    <div class="container-fluid vh-100 p-3">
+    <main class="container-fluid vh-100">
+        <header class="row">
+            <div class="bg-primary border-bottom px-1 py-3">
+                <nav class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-center">
+                    <ul class="nav col-md-12 d-flex flex-column flex-md-row justify-content-center align-items-stretch align-items-md-center gap-1 mb-0">
+                        <li class="nav-item"><a class="btn btn-outline-light w-100" href="Despliegue_Admin.html">Menú</a></li>
+                        <li class="nav-item"><a class="btn btn-outline-light w-100" href="Admins_Peliculas.html">Administrar Películas</a></li>
+                        <li class="nav-item"><a class="btn btn-outline-light w-100" href="Admins_Sala_Sesio_Asient.html">Administrar Salas, Sesiones y Asientos</a></li>
+                        <li class="nav-item"><a class="btn btn-outline-light w-100" href="Admins_Compras.html">Consultar Compras y Entradas</a></li>
+                        <li class="nav-item"><a class="btn btn-outline-light w-100" href="Admin_Usuarios.html"> Gestionar Usuarios</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
         <h2 class="text-center my-4 pb-3 border-bottom border-primary text-primary fw-bold">Consultar compras y entradas por pelicula</h2>
         <div class="my-4">
             <h3 class="text-primary fw-semibold mb-3 text-center">Compras</h3>
@@ -39,7 +53,7 @@
                 </tbody>
             </table>
         </div>
-    </div>
+    </main>
     <!-- Script añadido para que el collapse de bootStrap funcione correctamente -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.bundle.min.js" integrity="sha512-e+7khtwPXnlvjbSjbxVllU8uzgqxAQhYZ1II5AyKC8G/IGlMsYo+YaUUea4Dnfv6adjq7+dOMPXFKOPTPfHJAQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script type="module" src="../../js/admin_compras.js"></script>
