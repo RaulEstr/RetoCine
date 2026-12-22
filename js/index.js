@@ -14,17 +14,6 @@ let filtroDuracionSel = document.getElementById("filtro-duracion-sel");
 let filtroDuracionMin = document.getElementById("filtro-duracion-min");
 let filtroDuracionMax = document.getElementById("filtro-duracion-max");
 
-// Referencias de los filtros móviles (Toda la parte de sincronizar los filtros la ha hecho la IA)
-let filtroFechaMobile = document.getElementById("filtro-fecha-mobile");
-let fechaAnteriorMobile = document.getElementById("filtro-anterior-mobile");
-let fechaSiguienteMobile = document.getElementById("filtro-siguiente-mobile");
-let filtroGeneroMobile = document.getElementById("filtro-generos-mobile");
-let filtroIdiomasMobile = document.getElementById("filtro-idiomas-mobile");
-let filtroDuracionMobile = document.getElementById("filtro-duracion-mobile");
-let filtroDuracionSelMobile = document.getElementById("filtro-duracion-sel-mobile");
-let filtroDuracionMinMobile = document.getElementById("filtro-duracion-min-mobile");
-let filtroDuracionMaxMobile = document.getElementById("filtro-duracion-max-mobile");
-
 // Datos de los filtros a coger
 let duracionMin = Number.MAX_VALUE;
 let duracionMax = Number.MIN_VALUE;
@@ -90,36 +79,31 @@ async function cargarFiltros() {
     return new Date(anioA, mesA - 1, diaA) -
            new Date(anioB, mesB - 1, diaB);
     });
-    filtroFecha.textContent = arrFechas[iFecha];
+    filtroFecha.textContent = arrFechas[iFecha] ?? "";
+    fechaAnterior.disabled = iFecha === 0;
+    fechaSiguiente.disabled = arrFechas.length <= 1 || iFecha === arrFechas.length - 1;
 
-    // Creo las opciones de género en ambos selects
+    // Creo las opciones de género
     filtroGenero.innerHTML = "";
-    filtroGeneroMobile.innerHTML = "";
 
     let optionTodas = document.createElement("option");
     optionTodas.textContent = "Todas";
     optionTodas.value = "Todas";
-
-    filtroGenero.appendChild(optionTodas.cloneNode(true));
-    filtroGeneroMobile.appendChild(optionTodas);
+    filtroGenero.appendChild(optionTodas);
 
     generos.forEach(genero => {
         let option = document.createElement("option");
         option.textContent = genero;
         option.value = genero;
-
-        filtroGenero.appendChild(option.cloneNode(true));
-        filtroGeneroMobile.appendChild(option);
+        filtroGenero.appendChild(option);
     });
 
-    // Creo los checkboxes de idiomas en ambos menús
+    // Creo los checkboxes de idiomas
     filtroIdiomas.innerHTML = "";
-    filtroIdiomasMobile.innerHTML = "";
 
     idiomasSeleccionados = Array.from(idiomas);
 
     idiomas.forEach(idioma => {
-        // Creo el checkbox de escritorio
         let input = document.createElement("input");
         input.classList.add("form-check-input");
         input.type = "checkbox";
@@ -135,41 +119,13 @@ async function cargarFiltros() {
         filtroIdiomas.appendChild(input);
         filtroIdiomas.appendChild(label);
         filtroIdiomas.appendChild(document.createElement("br"));
-
-        // Creo el checkbox móvil
-        let inputMobile = document.createElement("input");
-        inputMobile.classList.add("form-check-input");
-        inputMobile.type = "checkbox";
-        inputMobile.id = "idioma-mobile-" + idioma;
-        inputMobile.checked = true;
-        inputMobile.value = idioma;
-
-        let labelMobile = document.createElement("label");
-        labelMobile.classList.add("form-check-label");
-        labelMobile.htmlFor = inputMobile.id;
-        labelMobile.textContent = idioma;
-
-        filtroIdiomasMobile.appendChild(inputMobile);
-        filtroIdiomasMobile.appendChild(labelMobile);
-        filtroIdiomasMobile.appendChild(document.createElement("br"));
     });
 
-    filtroDuracion.setAttribute("min", duracionMin);
-    filtroDuracion.setAttribute("max", duracionMax);
-    filtroDuracion.setAttribute("value", duracionMax);
+    filtroDuracion.min = duracionMin;
+    filtroDuracion.max = duracionMax;
+    filtroDuracion.value = duracionMax;
     filtroDuracionMin.textContent = duracionMin;
     filtroDuracionMax.textContent = duracionMax;
-
-    // Configuro también el range móvil
-    filtroDuracionMobile.min = duracionMin;
-    filtroDuracionMobile.max = duracionMax;
-    filtroDuracionMobile.value = duracionMax;
-
-    filtroDuracionMinMobile.textContent = duracionMin;
-    filtroDuracionMaxMobile.textContent = duracionMax;
-
-    // Sincronizo los filtros inicialmente
-    sincronizarFiltros();
 }
 
 // Funcion mete en el array de peliculas a mostrar las peliculas que cumplan con los filtros
@@ -379,58 +335,13 @@ async function dibujarPeliculas() {
     }
 }
 
-// Sincroniza los valores de los filtros de escritorio y móvil
-function sincronizarFiltros() {
-
-    // Fecha
-    filtroFecha.textContent = arrFechas[iFecha];
-    filtroFechaMobile.textContent = arrFechas[iFecha];
-
-    // Botones de fecha
-    fechaAnterior.disabled = iFecha === 0;
-    fechaAnteriorMobile.disabled = iFecha === 0;
-
-    fechaSiguiente.disabled = iFecha === arrFechas.length - 1;
-    fechaSiguienteMobile.disabled = iFecha === arrFechas.length - 1;
-
-    // Género
-    filtroGenero.value = generoSeleccinado;
-    filtroGeneroMobile.value = generoSeleccinado;
-
-    // Duración
-    filtroDuracion.value = duracionSeleccionada;
-    filtroDuracionMobile.value = duracionSeleccionada;
-
-    filtroDuracionSel.textContent = duracionSeleccionada;
-    filtroDuracionSelMobile.textContent = duracionSeleccionada;
-
-    filtroDuracionMinMobile.textContent = duracionMin;
-    filtroDuracionMaxMobile.textContent = duracionMax;
-
-    filtroDuracionMin.textContent = duracionMin;
-    filtroDuracionMax.textContent = duracionMax;
-
-    // Idiomas
-    document.querySelectorAll("#filtro-idiomas input, #filtro-idiomas-mobile input")
-        .forEach(input => {
-            input.checked = idiomasSeleccionados.includes(input.value);
-        });
-}
-
 function deshabilitarFiltros() {
-
-    // Selecciono todos los controles de ambos menús
     let filtros = document.querySelectorAll(
         "#filtro-anterior, " +
         "#filtro-siguiente, " +
         "#filtro-generos, " +
         "#filtro-duracion, " +
-        "#filtro-anterior-mobile, " +
-        "#filtro-siguiente-mobile, " +
-        "#filtro-generos-mobile, " +
-        "#filtro-duracion-mobile, " +
-        "#filtro-idiomas input, " +
-        "#filtro-idiomas-mobile input"
+        "#filtro-idiomas input"
     );
 
     filtros.forEach(filtro => {
@@ -442,99 +353,74 @@ function deshabilitarFiltros() {
 
 // Función para cambiar de fecha
 function cambiarFecha(direccion) {
-    iFecha += direccion;
+    let nuevaFecha = iFecha + direccion;
+    if (nuevaFecha < 0 || nuevaFecha >= arrFechas.length) {
+        return;
+    }
 
-    sincronizarFiltros();
-    cargarPeliculas();
-}
-
-// Fecha anterior
-fechaAnterior.addEventListener("click", () => cambiarFecha(-1));
-fechaAnteriorMobile.addEventListener("click", () => cambiarFecha(-1));
-
-// Fecha siguiente
-fechaSiguiente.addEventListener("click", () => cambiarFecha(1));
-fechaSiguienteMobile.addEventListener("click", () => cambiarFecha(1));
-
-
-// GÉNERO
-function cambiarGenero(valor) {
-    generoSeleccinado = valor;
-
-    sincronizarFiltros();
-    cargarPeliculas();
-}
-
-filtroGenero.addEventListener("change", () => {
-    cambiarGenero(filtroGenero.value);
-});
-
-filtroGeneroMobile.addEventListener("change", () => {
-    cambiarGenero(filtroGeneroMobile.value);
-});
-
-
-// IDIOMAS
-function cambiarIdioma(input) {
-
-    if (input.checked) {
-        if (!idiomasSeleccionados.includes(input.value)) {
-            idiomasSeleccionados.push(input.value);
-        }
+    iFecha = nuevaFecha;
+    filtroFecha.textContent = arrFechas[iFecha];
+    if(iFecha <= 0) {
+        fechaAnterior.disabled = true;
     }
     else {
-        let i = idiomasSeleccionados.indexOf(input.value);
-
-        if (i > -1) {
-            idiomasSeleccionados.splice(i, 1);
-        }
+        fechaAnterior.disabled = false;
     }
 
-    sincronizarFiltros();
+    if(iFecha >= arrFechas.length - 1) {
+        fechaSiguiente.disabled = true;
+    }
+    else {
+        fechaSiguiente.disabled = false;
+    }
+    // fechaAnterior.disabled = iFecha === 0;
+    // fechaSiguiente.disabled = iFecha === arrFechas.length - 1;
+
     cargarPeliculas();
 }
 
-// Escucho los cambios de los idiomas de escritorio
+// Fecha anterior y siguiente
+fechaAnterior.addEventListener("click", () =>  {
+    cambiarFecha(-1)
+});
+
+fechaSiguiente.addEventListener("click", () => {
+    cambiarFecha(1)
+});
+
+// GÉNERO
+filtroGenero.addEventListener("change", () => {
+    generoSeleccinado = filtroGenero.value;
+    cargarPeliculas();
+});
+
+// IDIOMAS
 filtroIdiomas.addEventListener("change", (event) => {
-    if (event.target.type === "checkbox") {
-        cambiarIdioma(event.target);
-    }
-});
+    if (event.target.type == "checkbox") {
+        if (event.target.checked) {
+            if (!idiomasSeleccionados.includes(event.target.value)) {
+                idiomasSeleccionados.push(event.target.value);
+            }
+        } else {
+            let i = idiomasSeleccionados.indexOf(event.target.value);
+            if (i > -1) {
+                idiomasSeleccionados.splice(i, 1);
+            }
+        }
 
-// Escucho los cambios de los idiomas móviles
-filtroIdiomasMobile.addEventListener("change", (event) => {
-    if (event.target.type === "checkbox") {
-        cambiarIdioma(event.target);
-    }
-});
-
-
-// DURACIÓN
-function cambiarDuracion(valor, actualizarPeliculas = false) {
-    duracionSeleccionada = Number(valor);
-
-    sincronizarFiltros();
-
-    if (actualizarPeliculas) {
         cargarPeliculas();
     }
-}
+});
 
-// Escritorio
+// DURACIÓN
 filtroDuracion.addEventListener("input", () => {
-    cambiarDuracion(filtroDuracion.value);
+    duracionSeleccionada = Number(filtroDuracion.value);
+    filtroDuracionSel.textContent = duracionSeleccionada;
 });
 
 filtroDuracion.addEventListener("change", () => {
-    cargarPeliculas();
-});
-
-// Móvil
-filtroDuracionMobile.addEventListener("input", () => {
-    cambiarDuracion(filtroDuracionMobile.value);
-});
-
-filtroDuracionMobile.addEventListener("change", () => {
+    duracionSeleccionada = Number(filtroDuracion.value);
+    filtroDuracionSel.textContent = duracionSeleccionada;
     cargarPeliculas();
 });
 
