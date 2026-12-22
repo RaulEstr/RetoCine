@@ -1,20 +1,53 @@
 
 
-//*1. Sacar del localStorage la sesion y el usuario (todavia no sabemos si es vip o no)
-
-let precio = 0 //se rellena cuando responde la API (al final del archivo)
+let precio = 0 //se rellena cuando responde la API (en el punto 2)
 let cantidad = 0 //numero de entradas elegidas
 
-const sesion = localStorage.getItem("idsesion")
+//*1. Sacar del localStorage la sesion y el usuario (todavia no sabemos si es vip o no)
+
+//Con estos ID en la url de 2 fetch sacaremos la sesion y el usuario
+//PROVISIONAL: si no hay idsesion en localStorage (pruebas sin pasar por las paginas de mis compañeros), usamos la sesion 1
+const sesion = localStorage.getItem("idsesion") || "1"
+const userId = localStorage.getItem("userId"); //puede ser null si no se ha hecho login
 
 
-//sacar el usuario de localstorage
-//el login de mi compañero solo guarda el id del usuario en "userId", como texto (por eso no hace falta JSON.parse)
-//si no ha iniciado sesion, userId vale null
-const userId = localStorage.getItem("userId");
+//*2. Pedimos la sesion a la API para saber el precio real y despues el usuario para saber su rol
+fetch("https://backend-despliegue-atum.onrender.com/api/sesiones/" + sesion + "/")
+.then(response => {
+    if(!response.ok){
+        throw new Error("Error en la respuesta: " + response.statusText);
+    }
+    return response.json();
+})
+.then(data => {
+    precio = Number(data.precio_base) //la api manda el precio como texto
+    precioUn.textContent = precio.toFixed(2) //mostramos el precio de una entrada nada mas cargar
 
+    //si no hay usuario logueado no pedimos nada: se queda como usuario normal (sin descuento)
+    if(!userId){
+        return null
+    }
 
-//*2. Si el usuario es VIP o no ya no se mira aqui: el rol hay que pedirselo a la API (ver el punto 10)
+    //cuando ya tenemos el precio base, pedimos el usuario a la API para saber su rol
+    //si falla esta peticion devolvemos null para que los botones funcionen igual (sin descuento)
+    return fetch("https://backend-despliegue-atum.onrender.com/api/usuarios/" + userId + "/")
+        .then(response => response.ok ? response.json() : null)
+        .catch(() => null)
+})
+.then(dataUsuario => {
+    //si es vip, el precio baja un 15% y se muestra el aviso
+    if(dataUsuario && dataUsuario.rol == "VIP"){
+        precio = Number((precio * 0.85).toFixed(2)) // 0.85 es lo mismo que quitar un 15%, con 2 decimales
+        precioUn.textContent = precio.toFixed(2)
+        avisoVip.classList.remove("d-none") //el texto del aviso ya esta en el HTML
+    }
+
+    //los botones funcionan solo cuando ya sabemos el precio final (con o sin descuento)
+    masBotn.addEventListener("click", aumentar);
+    menosBotn.addEventListener("click", disminuir);
+})
+.catch(error => console.error(error))
+
 
 
 //*3. Coger con el DOM el precio y el aviso vip (el aviso se muestra cuando llega el precio de la API)
@@ -29,7 +62,7 @@ let menosBotn = document.getElementById("menos");
 
 
 //*5. Las funciones para aumentar y disminuir la cantidad de entradas
-//*(los addEventListener se ponen al final, cuando ya sabemos el precio)
+//*(los addEventListener se ponen en el punto 2, cuando ya sabemos el precio)
 function aumentar(){
     cantidad++
     celdaCant.textContent = cantidad
@@ -70,7 +103,7 @@ botonContinuar.addEventListener("click", () => {
 //*y sacar la imagen y el nombre
 const pelicula = JSON.parse(
     localStorage.getItem("idpelicula")
-);
+) || 1; //PROVISIONAL: pelicula 1 si no viene nada del localStorage
 
 let imgPelicula = document.getElementById("imagen-pelicula")
 let tituloPelicula = document.getElementById("titulo-pelicula")
@@ -90,48 +123,3 @@ fetch("https://backend-despliegue-atum.onrender.com/api/peliculas/" + pelicula +
 .catch(error => {
     console.error(error)
 })
-
-
-//*10. Pedimos la sesion a la API para saber el precio real y despues el usuario para saber su rol
-if (userId === null) {
-    //no hay nadie con la sesion iniciada: avisamos y no activamos los botones + y -
-    //(asi no puede elegir entradas ni continuar sin estar identificado)
-    //reutilizamos la caja del aviso vip, pero en amarillo (alert-warning) en vez de azul
-    avisoVip.classList.remove("d-none", "alert-info")
-    avisoVip.classList.add("alert-warning")
-    avisoVip.textContent = "Tienes que iniciar sesión para comprar entradas"
-} else {
-    fetch("https://backend-despliegue-atum.onrender.com/api/sesiones/" + sesion + "/")
-    .then(response => {
-        if(!response.ok){
-            throw new Error("Error en la respuesta: " + response.statusText);
-        }
-        return response.json();
-    })
-    .then(data => {
-        precio = Number(data.precio_base)
-
-        //cuando ya tenemos el precio base, pedimos el usuario a la API para saber su rol
-        //con "return fetch" el siguiente .then espera a que responda esta peticion
-        return fetch("https://backend-despliegue-atum.onrender.com/api/usuarios/" + userId + "/")
-    })
-    .then(response => {
-        if(!response.ok){
-            throw new Error("Error en la respuesta: " + response.statusText);
-        }
-        return response.json();
-    })
-    .then(dataUsuario => {
-        //si es vip, el precio baja un 15% y se muestra el aviso
-        if(dataUsuario.rol === "VIP"){
-            precio = Number((precio * 0.85).toFixed(2)) // 0.85 es lo mismo que quitar un 15%, con 2 decimales
-            avisoVip.classList.remove("d-none")
-            avisoVip.textContent = "Precio VIP: " + precio.toFixed(2)
-        }
-
-        //los botones funcionan solo cuando ya sabemos el precio final (con o sin descuento)
-        masBotn.addEventListener("click", aumentar);
-        menosBotn.addEventListener("click", disminuir);
-    })
-    .catch(error => console.error(error))
-}
