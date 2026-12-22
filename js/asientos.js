@@ -1,6 +1,6 @@
 //1.Necesito tres datos de localstorage
 const cantidadEntradas= localStorage.getItem("cantidad-entradas");
-const sesionActual = localStorage.getItem("idsesion") || "1"; //PROVISIONAL: sesion 1 si no viene nada (igual que en entradas.js)
+const sesionActual = localStorage.getItem("idsesion");
 const idUsuario = localStorage.getItem("userId");
 
 //1.1 Variables que se rellenan con lo que responde la API
@@ -16,8 +16,6 @@ const textoRestantes = document.getElementById("asientos-restantes")
 const btnConfirmar = document.getElementById("confirmar")
 
 textoRestantes.textContent = cantidadEntradas //al empezar le quedan todos por elegir
-
-
 
 
 //2.Necesito pedirle 4 cosas a la API
@@ -36,20 +34,20 @@ fetch("https://backend-despliegue-atum.onrender.com/api/sesiones/" + sesionActua
     sala = data.sala
 
     //2.2 Pedir el usuario con idUsuario pero no lo guardo, solo compruebo si es vip o no, si es vip aplico descuento
-    //si no hay usuario logueado (o falla la peticion) seguimos sin descuento, para que se pinten los asientos igual
-    if (!idUsuario) {
-      return null
-    }
     return fetch("https://backend-despliegue-atum.onrender.com/api/usuarios/" + idUsuario + "/")
-      .then((res) => res.ok ? res.json() : null)
-      .catch(() => null)
+  })
+  .then((res) => {
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+    }
+    return res.json();
   })
   .then((dataUsuario) => {
-    if (dataUsuario && dataUsuario.rol === "VIP") {
+    if (dataUsuario.rol === "VIP") {
       precio = Number((precio * 0.85).toFixed(2)); // -15% para VIP, redondeado a 2 decimales (la API no acepta mas)
     }
 
-    //2.3 pedir los asientos de la sala. hay que filtrar porque la api me da todos de todas als
+    //2.3 pedir los asientos de la sala. hay que filtrar porque la api me da todos de todas las salas
     return fetch("https://backend-despliegue-atum.onrender.com/api/asientos/", {
     })
   })
@@ -78,8 +76,8 @@ fetch("https://backend-despliegue-atum.onrender.com/api/sesiones/" + sesionActua
   })
   .then((dataEntradasVend) => {
     dataEntradasVend.forEach( entrada => {
-        if(entrada.sesion == Number(sesionActual)){
-            asientosOcupados.push(entrada.asiento)
+        if(entrada.sesion == Number(sesionActual)){ //number porque localstorage manda en formato texto
+            asientosOcupados.push(entrada.asiento) //aqui no se mete el asiento entero, solo su id
         }
     });
 
@@ -105,6 +103,7 @@ asientosSala.forEach(asiento => {
     boton.setAttribute("data-nombre", asiento.fila + asiento.numero)   //para el resumen, ej: "A5"
 
     //3.4 al pulsarlo se selecciona o se quita (solo los libres, los ocupados estan disabled)
+    //esta aqui porque fuera de estas llaves js no sabe que es boton (los asientos)
     boton.addEventListener("click", alternar)
 
     //3.5 lo meto en la pagina
@@ -121,6 +120,7 @@ asientosSala.forEach(asiento => {
 
 //4. seleccionar y quitar asientos
 function alternar(evento) {
+   //no crea nada, coge el que se acaba de pulsar de los que se han creado arriba
   const boton = evento.target //el asiento que acaban de pulsar
 
   //4.1 si quiere uno nuevo pero ya los ha elegido todos, aviso y salgo
@@ -154,12 +154,10 @@ function alternar(evento) {
 }
 
 
-//5. Confirmar la compra, ahora le envio yo datos a la api
-
-/* Al pulsar confirmar pasan tres cosas: 
-1. crear la compra: quien compra y cuanto paga en total
-2. crear una entrada por cada asiento con ese numero de compra
-3. ir al resumen */
+//5. Al pulsar Confirmar pasan tres cosas, en este orden:
+/* 1. Creo la compra: quien paga y cuanto. La API me devuelve su numero (id)
+   2. Creo una entrada por cada asiento, con ese numero de compra
+   3. Cuando estan todas guardadas, voy al resumen */
 
 
 btnConfirmar.addEventListener("click", confirmarCompra)
@@ -167,7 +165,6 @@ btnConfirmar.addEventListener("click", confirmarCompra)
 function confirmarCompra(){
     //5.1 cojo todos los asientos que ha elegido
     const elegidos = document.querySelectorAll(".asiento.seleccionado")
-    console.log(elegidos)
 
     //5.2 creo la compra en la API
     fetch("https://backend-despliegue-atum.onrender.com/api/compras/", {
@@ -177,7 +174,8 @@ function confirmarCompra(){
             //El id y la fecha no los envio, la API los pone sola                    
             usuario: Number(idUsuario),
             precio_total: Number((precio * elegidos.length).toFixed(2))
-        })
+          //son estos dos porque es loq ue pide el backend
+          })
     })
         .then((res) => {
         if (!res.ok) {
@@ -186,11 +184,10 @@ function confirmarCompra(){
         return res.json();
     })
     .then((compra) => {
-        //5.3 la API me devuelve la compra ya creada, con su id que lo voya necesitar para el siguiente paso
-        console.log(compra)
-        let guardadas = 0 //cuantas entradas se han guardado ya
-
-                //5.4 creo una entrada por cada asiento elegido
+        //5.3 la API me devuelve la compra ya creada, con su id que lo voy a necesitar para el siguiente paso
+        let contadorEntradas = 0 //cuantas entradas se han guardado ya
+        //esto no es obligtorio que este aqui..solo fuera de el foreach
+                //5.4 creo una entrada por cada asiento elegido -> apunta A1,A2B3...
         elegidos.forEach(boton => {
             fetch("https://backend-despliegue-atum.onrender.com/api/entradas/", {
                 method: "POST",
@@ -207,8 +204,8 @@ function confirmarCompra(){
                     throw new Error(`HTTP ${res.status}: ${res.statusText}`);
                 }
                 //5.5 una entrada mas guardada. Cuando estan todas, llamo a irAlResumen
-                guardadas++
-                if (guardadas === elegidos.length) {
+                contadorEntradas++
+                if (contadorEntradas == elegidos.length) {
                     irAlResumen(compra, elegidos)
                 }
             })
@@ -229,10 +226,13 @@ function confirmarCompra(){
 2. cambia de pagina a resumen.html */
 
 function irAlResumen(compra, elegidos){
+/*   elegidos se usa 1 vez: para sacar los nombres.
+compra se usa 2 veces: para el total y el número de compra. */
+
     //6.1 apunto el nombre de cada asiento elegido, ej: "A5"
     const nombresAsientos = []
-    elegidos.forEach(boton => {
-        nombresAsientos.push(boton.getAttribute("data-nombre"))
+    elegidos.forEach(boton => { //elegidos lo hemos cogido con queryselec...
+        nombresAsientos.push(boton.getAttribute("data-nombre")) //B4
     });
 
     //6.2 junto todo en un objeto
@@ -248,7 +248,11 @@ function irAlResumen(compra, elegidos){
     window.location.href = "resumen.html"
 }
 
-
+/* "Al confirmar, cojo los asientos elegidos y creo la compra 
+con el usuario y el total. La API me devuelve su id, y con él 
+creo una entrada por cada asiento. Un contador suma cada entrada 
+guardada y, cuando están todas, apunto los nombres de los asientos, 
+guardo el resumen en el localStorage y paso a la página siguiente." */
 
 
 

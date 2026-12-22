@@ -58,10 +58,7 @@ fetch("https://backend-despliegue-atum.onrender.com/api/peliculas/" + idPelicula
     return res.json();
   })
   .then((dataPelicula) => {
-    pelicula = dataPelicula.titulo
-
-    const tituloPelicula = document.getElementById("titulo-pelicula")
-    tituloPelicula.textContent = pelicula
+    huecoTitulo.textContent = dataPelicula.titulo
   })
   .catch((err) => {
     console.error("Error en fetch:", err);
