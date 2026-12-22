@@ -9,7 +9,10 @@ let toastError = document.getElementById("toast-error");
 // Funcion que comprueba que solo esten accediendo los uusarios no-vips
 // Por si el usuario entra por url directamente, si es el admin va a index y si es uno ya vip va a las promos
 async function comprobarAcceso() {
-    comprobarLocalStorage();
+    let userId = comprobarLocalStorage();
+    if (userId == null) {
+        return;
+    }
 
     try {
         let user = await obtenerUsuarioPorId(userId);
@@ -34,8 +37,10 @@ async function comprobarAcceso() {
 
 // Boton que actualiza en la api el estado de vip del usuario
 btnHacerseVip.addEventListener("click", async () => {
-
-    comprobarLocalStorage();
+    let userId = comprobarLocalStorage();
+    if (userId == null) {
+        return;
+    }
 
     // Deshabilito el boton porque hice dobleclick sin querer y me dio un error
     btnHacerseVip.disabled = true;
@@ -47,6 +52,7 @@ btnHacerseVip.addEventListener("click", async () => {
         console.error("Error al actualizar a VIP:", error);
         let toast = bootstrap.Toast.getOrCreateInstance(toastError);
         toast.show();
+        btnHacerseVip.disabled = false;
     }
 });
 
@@ -57,8 +63,10 @@ function comprobarLocalStorage() {
 
     if (!isLogged || userId == null || userId == "") {
         window.location.href = "../../index.html";
-        return;
+        return null;
     }
+
+    return userId;
 }
 
 // Boton de cerrar sesion que vuelve a index con la sesion cerrada

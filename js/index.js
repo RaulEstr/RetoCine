@@ -250,7 +250,7 @@ function dibujarPeliculas() {
         divDatos.appendChild(divTituloDescripcion);
 
         let divDatosExtra = document.createElement("div");
-        divDatosExtra.classList.add("mt-2");
+        divDatosExtra.classList.add("mt-4");
 
         let divExtra = document.createElement("div");
         divExtra.classList.add("blockquote-footer");
