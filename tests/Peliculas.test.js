@@ -1,23 +1,25 @@
 import {describe,it,expect} from 'vitest';
 import {obtenerPeliculaPorId} from '../js/peticiones_Admin.js';
 
-describe('Obtener Peliculaa por ID',()=>{
+describe('Obtener Pelicula por ID', () => {
 
-    it('deberia devolver una pelicula que coincida con el ID',async ()=>{
-        const idPelicula= "4"
-        const resultado= await obtenerPeliculaPorId(idPelicula);
+    it('deberia devolver una pelicula que coincida con el ID', async () => {
+
+        const idPelicula = 4;
+
+        const resultado = await obtenerPeliculaPorId(idPelicula);
 
         expect(resultado).toEqual({
-            "id": 4,
-            "titulo": "Cantando en la Cocina",
-            "genero": "Comedia",
-            "duracion": 94,
-            "clasificacion_edad": "7",
-            "resumen": "Dos hermanos montan un restaurante en familia.",
-            "imagen": "https://example.com/peliculas/cantando-en-la-cocina.jpg",
-            "fecha_estreno": "2026-03-05",
-            "director": "Pablo Ortega",
-            "activa": true
+            id: 4,
+            titulo: "Cantando en la Cocina",
+            genero: "Comedia",
+            duracion: 94,
+            clasificacion_edad: "7",
+            resumen: "Dos hermanos montan un restaurante en familia.",
+            imagen: "https://example.com/peliculas/cantando-en-la-cocina.jpg",
+            fecha_estreno: "2026-03-05",
+            director: "Pablo Ortega",
+            activa: true
         });
     });
 });
