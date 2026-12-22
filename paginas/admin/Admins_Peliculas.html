@@ -9,14 +9,28 @@
     <title>Panel de Administracion de Peliculas</title>
 </head>
 <body>
-    <div class="container-fluid vh-100 p-3">
+    <main class="container-fluid vh-100">
+        <header class="row">
+            <div class="bg-primary border-bottom px-1 py-3">
+                <nav class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-center">
+                    <ul class="nav col-md-12 d-flex flex-column flex-md-row justify-content-center align-items-stretch align-items-md-center gap-1 mb-0">
+                        <li class="nav-item"><a class="btn btn-outline-light w-100" href="Despliegue_Admin.html">Menú</a></li>
+                        <li class="nav-item"><a class="btn btn-outline-light w-100" href="Admins_Peliculas.html">Administrar Películas</a></li>
+                        <li class="nav-item"><a class="btn btn-outline-light w-100" href="Admins_Sala_Sesio_Asient.html">Administrar Salas, Sesiones y Asientos</a></li>
+                        <li class="nav-item"><a class="btn btn-outline-light w-100" href="Admins_Compras.html">Consultar Compras y Entradas</a></li>
+                        <li class="nav-item"><a class="btn btn-outline-light w-100" href="Admin_Usuarios.html"> Gestionar Usuarios</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
         <h2 class="text-center my-4 pb-3 border-bottom border-primary text-primary fw-bold">Administrar Peliculas Activas</h2>
         <div id="botones" class="col-12 my-3 d-flex justify-content-center">
             <button id="aniadirBoton" class="btn btn-primary m-1">Añadir Pelicula</button>
         </div>
         <div class="px-md-4 gap-md-5 row d-flex justify-content-center" id="contenerPeliculas">
         </div>
-    </div>
+    </main>
 
     
     <dialog id="dialogCrearPelicula" class="border border-primary rounded-3 p-4">
