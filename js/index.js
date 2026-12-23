@@ -1,8 +1,7 @@
 // Importo las funciones que voy a utilizar 
-import { obtenerPeliculasConSesiones } from "./peticiones.js";
+import { obtenerPeliculasConSesiones, obtenerUsuarioPorId } from "./peticiones.js";
 
 // Referencias a los elementos de la página
-let contenedor = document.getElementById("contenedor");
 let contenedorPeliculas = document.getElementById("peliculas");
 let filtroFecha = document.getElementById("filtro-fecha");
 let fechaAnterior = document.getElementById("filtro-anterior");
@@ -13,6 +12,8 @@ let filtroDuracion = document.getElementById("filtro-duracion");
 let filtroDuracionSel = document.getElementById("filtro-duracion-sel");
 let filtroDuracionMin = document.getElementById("filtro-duracion-min");
 let filtroDuracionMax = document.getElementById("filtro-duracion-max");
+let imagenesPubli = [document.getElementById("imgPubli1"), document.getElementById("imgPubli2")];
+let toastAviso = document.getElementById("toast-aviso");
 
 // Datos de los filtros a coger
 let duracionMin = Number.MAX_VALUE;
@@ -32,7 +33,6 @@ let peliculasMostrar = [];
 // Cojo las peliculas de la API, controlando que se conecte
 let peliculas = [];
 let errorAPI = false;
-
 try {
     peliculas = await obtenerPeliculasConSesiones();
 } catch (error) {
@@ -40,8 +40,8 @@ try {
     errorAPI = true;
 }
 
-// Funcion que carga los filtros
-async function cargarFiltros() {
+// Funcion que carga los filtros de la pagina
+function cargarFiltros() {
     if (errorAPI) {
         return;
     }
@@ -70,7 +70,7 @@ async function cargarFiltros() {
     duracionSeleccionada = duracionMax;
     filtroDuracionSel.textContent = duracionSeleccionada;
 
-    // Guardo las fechas en un array y las ordeno
+    // Guardo las fechas en un array para poder ordenarlas
     arrFechas = Array.from(fechas);
     arrFechas.sort((a, b) => {
     let [diaA, mesA, anioA] = a.split("/").map(Number);
@@ -79,9 +79,13 @@ async function cargarFiltros() {
     return new Date(anioA, mesA - 1, diaA) -
            new Date(anioB, mesB - 1, diaB);
     });
-    filtroFecha.textContent = arrFechas[iFecha] ?? "";
-    fechaAnterior.disabled = iFecha === 0;
-    fechaSiguiente.disabled = arrFechas.length <= 1 || iFecha === arrFechas.length - 1;
+    if (arrFechas.length > 0) {
+        filtroFecha.textContent = arrFechas[iFecha];
+    } else {
+        filtroFecha.textContent = "";
+    }
+    fechaAnterior.disabled = true;
+    fechaSiguiente.disabled = arrFechas.length <= 1;
 
     // Creo las opciones de género
     filtroGenero.innerHTML = "";
@@ -104,6 +108,9 @@ async function cargarFiltros() {
     idiomasSeleccionados = Array.from(idiomas);
 
     idiomas.forEach(idioma => {
+        let divCheck = document.createElement("div");
+        divCheck.classList.add("form-check");
+
         let input = document.createElement("input");
         input.classList.add("form-check-input");
         input.type = "checkbox";
@@ -116,9 +123,9 @@ async function cargarFiltros() {
         label.htmlFor = input.id;
         label.textContent = idioma;
 
-        filtroIdiomas.appendChild(input);
-        filtroIdiomas.appendChild(label);
-        filtroIdiomas.appendChild(document.createElement("br"));
+        divCheck.appendChild(input);
+        divCheck.appendChild(label);
+        filtroIdiomas.appendChild(divCheck);
     });
 
     filtroDuracion.min = duracionMin;
@@ -129,7 +136,7 @@ async function cargarFiltros() {
 }
 
 // Funcion mete en el array de peliculas a mostrar las peliculas que cumplan con los filtros
-async function cargarPeliculas() {
+function cargarPeliculas() {
     // Vacio el array de peliculas a mostrar
     peliculasMostrar = [];
 
@@ -171,7 +178,7 @@ async function cargarPeliculas() {
     dibujarPeliculas();
 }
 
-async function dibujarPeliculas() {
+function dibujarPeliculas() {
     // Vacio el contenedor de peliculas
     contenedorPeliculas.innerHTML = "";
 
@@ -186,7 +193,7 @@ async function dibujarPeliculas() {
         mensaje.innerHTML = `
             <h4 class="alert-heading">Ha ocurrido un error</h4>
             <p>No se ha podido conectar con el servidor.</p>
-            <p>Reccarga la página o inténtalo de nuevo más tarde.</p>`;
+            <p>Recarga la página o inténtalo de nuevo más tarde.</p>`;
 
         contenedorPeliculas.appendChild(mensaje);
         deshabilitarFiltros();
@@ -195,7 +202,7 @@ async function dibujarPeliculas() {
 
     if(peliculasMostrar.length == 0) {
         let h2 = document.createElement("h2");
-        h2.textContent = "No hay peliculas con estos filtros";
+        h2.textContent = "No hay películas con estos filtros";
         contenedorPeliculas.appendChild(h2);
     }
 
@@ -227,11 +234,11 @@ async function dibujarPeliculas() {
         divTituloDescripcion.classList.add("col-lg-10");
 
         let divTitulo = document.createElement("div");
-        divTitulo.classList.add("row");
-        divTitulo.innerHTML = "<h2>"+pelicula.titulo+"</h2>";
+        let h2Titulo = document.createElement("h2");
+        h2Titulo.textContent = pelicula.titulo;
+        divTitulo.appendChild(h2Titulo);
 
         let divDescripcion = document.createElement("div");
-        divDescripcion.classList.add("row");
         divDescripcion.textContent = pelicula.resumen;
     
         divImg.appendChild(img);
@@ -243,11 +250,31 @@ async function dibujarPeliculas() {
         divDatos.appendChild(divTituloDescripcion);
 
         let divDatosExtra = document.createElement("div");
-        divDatosExtra.classList.add("row");
+        divDatosExtra.classList.add("mt-4");
 
         let divExtra = document.createElement("div");
         divExtra.classList.add("blockquote-footer");
-        divExtra.innerHTML = "Duracion: " + pelicula.duracion + " <div class=\"vr\"></div> Genero: " + pelicula.genero + " <div class=\"vr\"></div> Edad: " + pelicula.clasificacion_edad;
+
+        let spanDuracion = document.createElement("span");
+        spanDuracion.textContent = "Duración: " + pelicula.duracion + " min ";
+
+        let vr1 = document.createElement("div");
+        vr1.classList.add("vr");
+
+        let spanGenero = document.createElement("span");
+        spanGenero.textContent = " Género: " + pelicula.genero + " ";
+
+        let vr2 = document.createElement("div");
+        vr2.classList.add("vr");
+
+        let spanEdad = document.createElement("span");
+        spanEdad.textContent = " Edad: " + pelicula.clasificacion_edad;
+
+        divExtra.appendChild(spanDuracion);
+        divExtra.appendChild(vr1);
+        divExtra.appendChild(spanGenero);
+        divExtra.appendChild(vr2);
+        divExtra.appendChild(spanEdad);
 
         divDatosExtra.appendChild(divExtra);
 
@@ -255,24 +282,33 @@ async function dibujarPeliculas() {
         let map = new Map();
 
         pelicula.sesiones.forEach(sesion => {
-            if(!map.has(sesion.idioma)) {
-                map.set(sesion.idioma, []);
-            }
+            if(idiomasSeleccionados.indexOf(sesion.idioma) > -1) {
+                let fechaHora = new Date(sesion.fecha_hora_inicio);
+                let fecha = fechaHora.getDate() + "/" + (fechaHora.getMonth() + 1) + "/" + fechaHora.getFullYear();
 
-            map.get(sesion.idioma).push(sesion);
+                if(fecha == filtroFecha.textContent) {
+                    if(!map.has(sesion.idioma)) {
+                        map.set(sesion.idioma, []);
+                    }
+
+                    map.get(sesion.idioma).push(sesion);
+                }
+            }
         });
 
         let divSesiones = document.createElement("div");
         // Recorro el mapa por cada idioma
         for(let [idioma, sesiones] of map) {
+            sesiones.sort((a, b) => {
+                return new Date(a.fecha_hora_inicio) - new Date(b.fecha_hora_inicio);
+            });
             let divSesionesIdioma = document.createElement("div");
-            divSesionesIdioma.classList.add("row");
+            divSesionesIdioma.classList.add("mt-2");
 
             let divIdi = document.createElement("div");
             divIdi.classList.add("d-flex");
 
             let divIdioma = document.createElement("div");
-            divIdioma.classList.add("flex-start");
             divIdioma.classList.add("m-1");
             divIdioma.textContent = idioma;
 
@@ -284,9 +320,9 @@ async function dibujarPeliculas() {
             divSesis.classList.add("row");
             divSesis.classList.add("row-cols-3");
             divSesis.classList.add("row-cols-md-6");
+            divSesis.classList.add("g-2");
 
             // Recorro el array de sesiones del idioma y por cada uno creo un boton con la hora
-            
             for(let sesion of sesiones) {
                 let divSesi = document.createElement("div");
                 divSesi.classList.add("col");
@@ -295,13 +331,13 @@ async function dibujarPeliculas() {
                 boton.classList.add("btn");
                 boton.classList.add("btn-primary");
 
+                // Evento del boton, redirige a la pagina para elegir las entradas
                 boton.addEventListener("click", () => {
-                    localStorage.setItem("idpelicula", sesion.pelicula);
+                    localStorage.setItem("idpelicula", pelicula.id);
                     localStorage.setItem("idsesion", sesion.id);
-                    
-                    // TODO: añadir el evento al boton que redirija a la pagina de reserva
-                    window.location.href = "";
-                })
+
+                    window.location.href = "paginas/cliente/elegirEntradas.html";
+                });
 
                 let fechaHora = new Date(sesion.fecha_hora_inicio);
                 let hora = fechaHora.getHours().toString();
@@ -324,7 +360,7 @@ async function dibujarPeliculas() {
             divSesionesIdioma.appendChild(divIdi);
             divIdi.appendChild(divIdioma);
             divIdi.appendChild(divSeparador);
-            divSesionesIdioma.append(divSesis);
+            divSesionesIdioma.appendChild(divSesis);
             divSesiones.appendChild(divSesionesIdioma);
         };
 
@@ -335,6 +371,7 @@ async function dibujarPeliculas() {
     }
 }
 
+// Funcion que deshabilita los filtros en caso de que no se conecte a la api
 function deshabilitarFiltros() {
     let filtros = document.querySelectorAll(
         "#filtro-anterior, " +
@@ -348,8 +385,6 @@ function deshabilitarFiltros() {
         filtro.disabled = true;
     });
 }
-
-// EVENTOS DE FILTROS
 
 // Función para cambiar de fecha
 function cambiarFecha(direccion) {
@@ -373,28 +408,25 @@ function cambiarFecha(direccion) {
     else {
         fechaSiguiente.disabled = false;
     }
-    // fechaAnterior.disabled = iFecha === 0;
-    // fechaSiguiente.disabled = iFecha === arrFechas.length - 1;
 
     cargarPeliculas();
 }
 
-// Fecha anterior y siguiente
+// Eventos de los filtros de las flechas de la fecha
 fechaAnterior.addEventListener("click", () =>  {
     cambiarFecha(-1)
 });
-
 fechaSiguiente.addEventListener("click", () => {
     cambiarFecha(1)
 });
 
-// GÉNERO
+// Evento del select del genero
 filtroGenero.addEventListener("change", () => {
     generoSeleccinado = filtroGenero.value;
     cargarPeliculas();
 });
 
-// IDIOMAS
+// Eventos de los checks de los idioams
 filtroIdiomas.addEventListener("change", (event) => {
     if (event.target.type == "checkbox") {
         if (event.target.checked) {
@@ -412,16 +444,36 @@ filtroIdiomas.addEventListener("change", (event) => {
     }
 });
 
-// DURACIÓN
+// Eventos del range de duracion, hay dos, uno que cambia el valor a tiempo real mientras arrastra y otro que aplica el filtro cuando suelta el raton
 filtroDuracion.addEventListener("input", () => {
     duracionSeleccionada = Number(filtroDuracion.value);
     filtroDuracionSel.textContent = duracionSeleccionada;
 });
-
 filtroDuracion.addEventListener("change", () => {
     duracionSeleccionada = Number(filtroDuracion.value);
     filtroDuracionSel.textContent = duracionSeleccionada;
     cargarPeliculas();
+});
+
+// Evento al hacer click en la imagen promocional
+imagenesPubli.forEach(imagen => {
+    imagen.addEventListener("click", async () => {
+        if (localStorage.getItem("isLogged") == "true") {
+            try {
+                let user = await obtenerUsuarioPorId(localStorage.getItem("userId"));
+                if (user.rol == "CLIENTE") {
+                    window.location.href = "paginas/cliente/vip.html";
+                } else if (user.rol == "VIP" || user.rol == "ADMIN") {
+                    window.location.href = "paginas/cliente/promos.html";
+                }
+            } catch (error) {
+                console.error("Error al comprobar el usuario:", error);
+            }
+        } else {
+            let toast = bootstrap.Toast.getOrCreateInstance(toastAviso);
+            toast.show();
+        }
+    });
 });
 
 if (errorAPI) {

@@ -12,7 +12,7 @@
   --surface-card: #9E99FF;          /* Fondo de tarjetas */
   --ink-dark: #1e1b18;              /* Color de texto y bordes marcados */
 
-  --font-main: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-main: "Schibsted Grotesk", sans-serif;
   --radius-main: 1rem;
 }
 
