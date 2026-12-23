@@ -108,8 +108,8 @@ async function llenarPeliculas() {
             titulo.textContent = `${peli.titulo}`;
             //crear imagen
             const img = document.createElement('img');
-            img.src = "https://m.media-amazon.com/images/M/MV5BNWIyNmU5MGYtZDZmNi00ZjAwLWJlYjgtZTc0ZGIxMDE4ZGYwXkEyXkFqcGc@._V1_QL75_UY562_CR1,0,380,562_.jpg";
-            img.alt = "pelicula";
+            img.src = `${peli.imagen}`;
+            img.alt = `${peli.titulo}`;
             img.classList.add('rounded', 'img-thumbnail');
             //crear resumen
             const resumen = document.createElement('p');
