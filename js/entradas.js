@@ -28,6 +28,26 @@ let botonContinuar = document.getElementById("continuar");
 let imgPelicula = document.getElementById("imagen-pelicula")
 let tituloPelicula = document.getElementById("titulo-pelicula")
 
+//toast de aviso si no ha iniciado sesion
+let toastAviso = document.getElementById("toast-aviso");
+
+function estaLogueado() {
+    const isLogged = localStorage.getItem("isLogged") === "true";
+    const id = localStorage.getItem("userId");
+    return isLogged && id !== null && id !== "";
+}
+
+function mostrarToastLogin() {
+    const toast = bootstrap.Toast.getOrCreateInstance(toastAviso);
+    toast.show();
+}
+
+//si no ha iniciado sesion, al intentar hacer click en los botones mostramos el toast
+if (!estaLogueado()) {
+    masBotn.addEventListener("click", mostrarToastLogin);
+    menosBotn.addEventListener("click", mostrarToastLogin);
+}
+
 
 //*4. Pedimos la sesion a la API para saber el precio que tiene ESTA sesion en concreto y despues el usuario para saber su rol, vip o no vip
 fetch("https://backend-despliegue-atum.onrender.com/api/sesiones/" + sesion + "/")
@@ -41,26 +61,32 @@ fetch("https://backend-despliegue-atum.onrender.com/api/sesiones/" + sesion + "/
     precio = Number(data.precio_base) //la api manda el precio como texto
     precioUn.textContent = precio.toFixed(2) //mostramos el precio de una entrada nada mas cargar
 
+    if (!estaLogueado()) {
+        return null;
+    }
+
     //cuando ya tenemos el precio base, pedimos el usuario a la API para saber su rol
     return fetch("https://backend-despliegue-atum.onrender.com/api/usuarios/" + userId + "/")
-})
-.then(res => {
-    if(!res.ok){
-        throw new Error("Error en la respuesta: " + res.statusText);
-    }
-    return res.json();
+        .then(res => {
+            if(!res.ok){
+                throw new Error("Error en la respuesta: " + res.statusText);
+            }
+            return res.json();
+        });
 })
 .then(dataUsuario => {
     //si es vip, el precio baja un 15% y se muestra el aviso
-    if(dataUsuario.rol == "VIP"){
+    if(dataUsuario && dataUsuario.rol == "VIP"){
         precio = Number((precio * 0.85).toFixed(2)) // 0.85 es lo mismo que quitar un 15%, con 2 decimales
         precioUn.textContent = precio.toFixed(2)
         avisoVip.classList.remove("d-none") //el texto del aviso ya esta en el HTML
     }
 
     //los botones funcionan solo cuando ya sabemos el precio final (con o sin descuento)
-    masBotn.addEventListener("click", aumentar);
-    menosBotn.addEventListener("click", disminuir);
+    if (estaLogueado()) {
+        masBotn.addEventListener("click", aumentar);
+        menosBotn.addEventListener("click", disminuir);
+    }
 })
 .catch(error => console.error(error))
 
@@ -69,6 +95,11 @@ fetch("https://backend-despliegue-atum.onrender.com/api/sesiones/" + sesion + "/
 //*5. Las funciones para aumentar y disminuir la cantidad de entradas
 //*(los addEventListener se ponen en el punto 4, cuando ya sabemos el precio)
 function aumentar(){
+    if (!estaLogueado()) {
+        mostrarToastLogin();
+        return;
+    }
+
     cantidad++
     celdaCant.textContent = cantidad
     precioUn.textContent = (cantidad * precio).toFixed(2) //dos decimales
@@ -80,6 +111,11 @@ function aumentar(){
 }
 
 function disminuir(){
+    if (!estaLogueado()) {
+        mostrarToastLogin();
+        return;
+    }
+
     if(cantidad >=1){  //solo resta si hay al menos 1, para que nunca baje de 0
     cantidad--
     celdaCant.textContent = cantidad
@@ -104,6 +140,10 @@ function actualizarContinuar(){
 
 //*7. Al pulsarlo vamos a elegir los asientos (la cantidad ya esta en localStorage)
 botonContinuar.addEventListener("click", () => {
+    if (!estaLogueado()) {
+        mostrarToastLogin();
+        return;
+    }
     window.location.href = "eleccionAsientos.html"
 })
 
