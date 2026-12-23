@@ -206,3 +206,33 @@ header.bg-primary {
   cursor: pointer;
 }
 
+/* ===== Elección de asientos ===== */
+.pantalla {
+    border-top: 4px solid #6c757d;
+    border-radius: 50% 50% 0 0;
+    padding-top: .5rem;
+}
+
+/* Cada asiento será un botón con la clase "asiento" + su estado */
+.asiento {
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0;
+    font-size: .75rem;
+    border-radius: .4rem .4rem .2rem .2rem;
+}
+
+/* Los colores de cada estado (los usan los asientos y la leyenda) */
+.libre        { background-color: #e9ecef; border: 1px solid #adb5bd; }
+.seleccionado { background-color: #0d6efd; border: 1px solid #0d6efd; color: white; }
+.ocupado      { background-color: #6c757d; border: 1px solid #6c757d; color: white; cursor: not-allowed; }
+
+/* Cuadradito de la leyenda */
+.asiento-muestra {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border-radius: .2rem;
+    vertical-align: middle;
+}
+
